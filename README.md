@@ -97,6 +97,7 @@ KPI definitions and calculated results are documented in the analysis notebook a
 ```text
 plp-capstone-b-hillary-wekesa/
 │
+<<<<<<< HEAD
 ├── data/
 │   ├── users.csv
 │   ├── transactions.csv
@@ -109,12 +110,27 @@ plp-capstone-b-hillary-wekesa/
 ├── figures/
 │   ├── charts
 │   └── analytical CSV outputs
+=======
+├── README.md
+├── requirements.txt
+├── generate_data.py
+│
+├── data/
+│   ├── README.md
+│   ├── users.csv
+│   ├── transactions.csv
+│   └── experiment.csv
+│
+├── src/
+│   └── cleaning.py
+>>>>>>> 4b43ecdb36e6cdf18c2473bcdfcc6467d1604d0e
 │
 ├── notebooks/
 │   ├── 01_cleaning.ipynb
 │   ├── 02_eda.ipynb
 │   └── 03_analysis.ipynb
 │
+<<<<<<< HEAD
 ├── reports/
 │   ├── dashboard.png
 │   ├── kpi_scorecard.png
@@ -166,11 +182,75 @@ python -m pip install -r requirements.txt
 ```
 
 ### 4. Generate the synthetic datasets
+=======
+├── sql/
+│   └── queries.sql
+│
+└── reports/
+    ├── executive_summary.pdf
+    ├── visual_report.pdf
+    ├── slides.pdf
+    └── stakeholder_summary.xlsx
+```
+
+## 10. Technologies Used
+
+| Technology | Application |
+|---|---|
+| Python | Data processing and analysis |
+| Pandas | Data manipulation |
+| NumPy | Dataset generation and numerical computation |
+| Matplotlib | Data visualisation |
+| Seaborn | Statistical visualisation |
+| SQLite | Relational database and SQL analysis |
+| SQL | Business queries and analytical aggregations |
+| Jupyter Notebook | Reproducible analytical workflow |
+| SciPy | Statistical hypothesis testing |
+| OpenPyXL | Excel report generation |
+| Looker Studio | Interactive business intelligence dashboard |
+
+## 11. How to Run the Project
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/90hillart/plp-capstone-b-hillary-wekesa.git
+```
+
+### Step 2: Navigate into the project
+
+```bash
+cd plp-capstone-b-hillary-wekesa
+```
+
+### Step 3: Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 4: Activate the environment
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 5: Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Generate the datasets
+>>>>>>> 4b43ecdb36e6cdf18c2473bcdfcc6467d1604d0e
 
 ```bash
 python generate_data.py
 ```
 
+<<<<<<< HEAD
 This generates the following datasets in the `data/` directory:
 
 - `users.csv`
@@ -180,17 +260,27 @@ This generates the following datasets in the `data/` directory:
 ### 5. Run the notebooks in order
 
 Launch Jupyter:
+=======
+### Step 7: Execute the analytical workflow
+
+Open Jupyter Notebook:
+>>>>>>> 4b43ecdb36e6cdf18c2473bcdfcc6467d1604d0e
 
 ```bash
 jupyter notebook
 ```
 
+<<<<<<< HEAD
 Execute the notebooks in this sequence:
+=======
+Execute the notebooks in the following order:
+>>>>>>> 4b43ecdb36e6cdf18c2473bcdfcc6467d1604d0e
 
 1. `notebooks/01_cleaning.ipynb`
 2. `notebooks/02_eda.ipynb`
 3. `notebooks/03_analysis.ipynb`
 
+<<<<<<< HEAD
 The first notebook performs data quality assessment, cleaning, and SQLite database preparation. The subsequent notebooks perform exploratory and advanced analysis.
 
 ### 6. Generate stakeholder deliverables
@@ -262,3 +352,61 @@ GitHub: [90hillart](https://github.com/90hillart)
 Project: PesaPap Growth Analytics
 
 **Programme:** 1 Million Devs for Africa — Data Analysis Capstone
+=======
+Execute the SQL statements in:
+
+```text
+sql/queries.sql
+```
+
+The complete workflow should reproduce the cleaned datasets, SQLite database, analytical results and supporting visualisations.
+
+## 12. Dashboard and Reports
+
+**Interactive Dashboard:** To be published — Looker Studio.
+
+**Visual Report:** `reports/visual_report.pdf`
+
+**Executive Summary:** `reports/executive_summary.pdf`
+
+**Presentation Slides:** `reports/slides.pdf`
+
+**Stakeholder Excel Report:** `reports/stakeholder_summary.xlsx`
+
+Dashboard and report links will be updated after final publication.
+
+## 13. Expected Business Impact
+
+The analysis is intended to help PesaPap management:
+
+- Improve customer acquisition investment decisions.
+- Identify high-value and potentially declining customer segments.
+- Develop targeted customer-retention strategies.
+- Monitor transaction growth and customer engagement.
+- Evaluate the effectiveness of onboarding interventions.
+- Establish a consistent, evidence-based business performance monitoring framework.
+
+These are intended outcomes, not claims of measured financial impact.
+
+## 14. Limitations
+
+- The dataset is synthetic and does not represent actual PesaPap customer behaviour.
+- The available observation period limits long-term retention conclusions.
+- Customer lifetime value is an observed transaction-value proxy, not a complete profitability measure.
+- The onboarding experiment's conclusions depend on the experimental design and sample characteristics.
+- Statistical relationships should not automatically be interpreted as causal effects.
+- Recommendations require validation using real operational data before implementation.
+
+## 15. Author
+
+**Hillary Wekesa**
+
+PLP Data Analysis Capstone  
+Track B — Fintech and Mobile Money
+
+GitHub: https://github.com/90hillart
+
+---
+
+*This project is developed for educational purposes as part of the PLP Data Analysis Capstone Programme.*
+>>>>>>> 4b43ecdb36e6cdf18c2473bcdfcc6467d1604d0e
