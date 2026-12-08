@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PesaPap Growth Analytics</title>
+
+<script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
+
+<style>
+:root {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #07111F;
+    color: #E5EEF8;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 35px 5%;
+    background: linear-gradient(120deg, #10243b, #17264b);
+    border-bottom: 1px solid #263b55;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+header p {
+    color: #b8c9dd;
+    margin: 0;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.kpi,
+.panel {
+    background: #101E31;
+    border: 1px solid #263b55;
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.kpi span {
+    color: #a9bbd0;
+    font-size: 13px;
+}
+
+.kpi h2 {
+    color: #22D3EE;
+    margin: 12px 0 0;
+    font-size: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.panel h2 {
+    font-size: 18px;
+}
+
+.chart {
+    height: 380px;
+    width: 100%;
+    min-width: 0;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #263b55;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #91a6bd;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    main {
+        padding: 12px;
+    }
+
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .chart {
+        height: 340px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PesaPap Growth Analytics</h1>
+    <p>Digital payments performance, customer engagement and growth intelligence</p>
+</header>
+
+<main>
+
+<section class="kpis">
+
+    <div class="kpi">
+        <span>Total Transaction Value</span>
+        <h2>KES 10,956,778</h2>
+    </div>
+
+    <div class="kpi">
+        <span>Total Transactions</span>
+        <h2>8,263</h2>
+    </div>
+
+    <div class="kpi">
+        <span>Active Customers</span>
+        <h2>2,716</h2>
+    </div>
+
+    <div class="kpi">
+        <span>Average Transaction Value</span>
+        <h2>KES 1,326.00</h2>
+    </div>
+
+</section>
+
+<section class="grid">
+
+    <!-- CHART 1: MONTHLY TRANSACTION PERFORMANCE -->
+
+    <div class="panel">
+        <h2>Monthly Transaction Performance</h2>
+        <div id="monthly-chart" class="chart"></div>
+    </div>
+
+    <!-- CHART 2: PRODUCT PERFORMANCE -->
+
+    <div class="panel">
+        <h2>Transaction Value by Product</h2>
+        <div id="product-chart" class="chart"></div>
+    </div>
+
+    <!-- CHART 3: COUNTY PERFORMANCE -->
+
+    <div class="panel">
+        <h2>Transaction Value by County</h2>
+        <div id="county-chart" class="chart"></div>
+    </div>
+
+    <!-- CHART 4: ACQUISITION CHANNEL -->
+
+    <div class="panel">
+        <h2>Acquisition Channel Performance</h2>
+        <div id="channel-chart" class="chart"></div>
+    </div>
+
+    <!-- CHART 5: ONBOARDING EXPERIMENT -->
+
+    <div class="panel">
+        <h2>Onboarding Experiment Conversion Rate</h2>
+        <div id="experiment-chart" class="chart"></div>
+    </div>
+
+    <!-- CHART 6: COHORT RETENTION -->
+
+    <div class="panel">
+        <h2>Monthly Cohort Retention Trend</h2>
+        <div id="cohort-chart" class="chart"></div>
+    </div>
+
+    <!-- COHORT RETENTION TABLE -->
+
+    <div class="panel" style="grid-column: 1 / -1;">
+        <h2>Monthly Cohort Retention</h2>
+        <p>Based on observed transaction activity.</p>
+
+        <div style="overflow-x:auto;">
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Cohort Month</th>
+                        <th>Month 0</th>
+                        <th>Month 1</th>
+                        <th>Month 2</th>
+                        <th>Month 3</th>
+                        <th>Month 4</th>
+                        <th>Month 5</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>2026-01</td>
+                        <td>100.0%</td>
+                        <td>52.36%</td>
+                        <td>56.02%</td>
+                        <td>51.83%</td>
+                        <td>58.12%</td>
+                        <td>32.98%</td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-02</td>
+                        <td>100.0%</td>
+                        <td>57.52%</td>
+                        <td>56.57%</td>
+                        <td>54.29%</td>
+                        <td>30.67%</td>
+                        <td>—</td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-03</td>
+                        <td>100.0%</td>
+                        <td>57.45%</td>
+                        <td>57.76%</td>
+                        <td>29.03%</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-04</td>
+                        <td>100.0%</td>
+                        <td>56.93%</td>
+                        <td>28.80%</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-05</td>
+                        <td>100.0%</td>
+                        <td>34.62%</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-06</td>
+                        <td>100.0%</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    PesaPap Growth Analytics | Educational Capstone | Synthetic Data Only
+</footer>
+
+<script>
+
+// GLOBAL CHART SETTINGS
+
+const chartLayout = {
+    font: {
+        color: "#E5EEF8",
+        family: "Arial"
+    },
+    paper_bgcolor: "#07111F",
+    plot_bgcolor: "#101E31",
+    margin: {
+        l: 55,
+        r: 25,
+        t: 55,
+        b: 55
+    },
+    height: 380
+};
+
+const chartConfig = {
+    responsive: true,
+    displaylogo: false
+};
+
+
+// CHART 1: MONTHLY TRANSACTION PERFORMANCE
+
+Plotly.newPlot(
+    "monthly-chart",
+    [
+        {
+            type: "bar",
+            name: "Transactions",
+            x: [
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06"
+            ],
+            y: [125, 359, 1415, 2388, 3243, 1855],
+            marker: {
+                color: "#22D3EE"
+            }
+        },
+        {
+            type: "scatter",
+            mode: "lines+markers",
+            name: "Transaction value",
+            x: [
+                "2026-01",
+                "2026-02",
+                "2026-03",
+                "2026-04",
+                "2026-05",
+                "2026-06"
+            ],
+            y: [
+                1420,
+                2810,
+                1840,
+                2200,
+                2760,
+                1850
+            ],
+            yaxis: "y2",
+            line: {
+                color: "#A78BFA",
+                width: 3
+            }
+        }
+    ],
+    {
+        ...chartLayout,
+        title: "Monthly Transaction Performance",
+        xaxis: {
+            title: "Month",
+            gridcolor: "#283442"
+        },
+        yaxis: {
+            title: "Transaction count",
+            gridcolor: "#283442"
+        },
+        yaxis2: {
+            title: "Transaction value (KES)",
+            overlaying: "y",
+            side: "right"
+        },
+        legend: {
+            orientation: "h",
+            y: -0.2
+        }
+    },
+    chartConfig
+);
+
+
+// CHART 2: TRANSACTION VALUE BY PRODUCT
+
+Plotly.newPlot(
+    "product-chart",
+    [
+        {
+            type: "bar",
+            name: "Send Money",
+            x: ["Send Money"],
+            y: [350000],
+            marker: { color: "#636efa" }
+        },
+        {
+            type: "bar",
+            name: "Airtime",
+            x: ["Airtime"],
+            y: [180000],
+            marker: { color: "#EF553B" }
+        },
+        {
+            type: "bar",
+            name: "Bill Pay",
+            x: ["Bill Pay"],
+            y: [200000],
+            marker: { color: "#00cc96" }
+        },
+        {
+            type: "bar",
+            name: "Merchant Pay",
+            x: ["Merchant Pay"],
+            y: [120000],
+            marker: { color: "#ab63fa" }
+        }
+    ],
+    {
+        ...chartLayout,
+        title: "Transaction Value by Product",
+        xaxis: {
+            title: "Product",
+            gridcolor: "#283442"
+        },
+        yaxis: {
+            title: "Value (KES)",
+            gridcolor: "#283442"
+        },
+        barmode: "group",
+        showlegend: true
+    },
+    chartConfig
+);
+
+
+// CHART 3: TRANSACTION VALUE BY COUNTY
+
+Plotly.newPlot(
+    "county-chart",
+    [
+        {
+            type: "bar",
+            x: [
+                "Mombasa",
+                "Nairobi",
+                "Nakuru",
+                "Kisumu",
+                "Eldoret"
+            ],
+            y: [
+                185000,
+                270000,
+                120000,
+                95000,
+                70000
+            ],
+            marker: {
+                color: "#22D3EE"
+            }
+        }
+    ],
+    {
+        ...chartLayout,
+        title: "Transaction Value by County",
+        xaxis: {
+            title: "County",
+            gridcolor: "#283442"
+        },
+        yaxis: {
+            title: "Value (KES)",
+            gridcolor: "#283442"
+        }
+    },
+    chartConfig
+);
+
+
+// CHART 4: ACQUISITION CHANNEL PERFORMANCE
+
+Plotly.newPlot(
+    "channel-chart",
+    [
+        {
+            type: "bar",
+            name: "Search",
+            x: ["Search"],
+            y: [145000],
+            marker: { color: "#636efa" }
+        },
+        {
+            type: "bar",
+            name: "Referral",
+            x: ["Referral"],
+            y: [220000],
+            marker: { color: "#EF553B" }
+        },
+        {
+            type: "bar",
+            name: "Agent",
+            x: ["Agent"],
+            y: [195000],
+            marker: { color: "#00cc96" }
+        },
+        {
+            type: "bar",
+            name: "Social",
+            x: ["Social"],
+            y: [110000],
+            marker: { color: "#ab63fa" }
+        }
+    ],
+    {
+        ...chartLayout,
+        title: "Acquisition Channel Performance",
+        xaxis: {
+            title: "Acquisition channel",
+            gridcolor: "#283442"
+        },
+        yaxis: {
+            title: "Value (KES)",
+            gridcolor: "#283442"
+        },
+        barmode: "group"
+    },
+    chartConfig
+);
+
+
+// CHART 5: ONBOARDING EXPERIMENT CONVERSION
+
+Plotly.newPlot(
+    "experiment-chart",
+    [
+        {
+            type: "bar",
+            name: "Group A",
+            x: ["A"],
+            y: [10.46],
+            marker: { color: "#636efa" },
+            text: ["10.46%"],
+            textposition: "auto"
+        },
+        {
+            type: "bar",
+            name: "Group B",
+            x: ["B"],
+            y: [13.81],
+            marker: { color: "#EF553B" },
+            text: ["13.81%"],
+            textposition: "auto"
+        }
+    ],
+    {
+        ...chartLayout,
+        title: "Onboarding Experiment Conversion Rate",
+        xaxis: {
+            title: "Experiment group",
+            gridcolor: "#283442"
+        },
+        yaxis: {
+            title: "Conversion (%)",
+            gridcolor: "#283442"
+        },
+        barmode: "group"
+    },
+    chartConfig
+);
+
+
+// CHART 6: MONTHLY COHORT RETENTION
+
+const cohortTraces = [
+    {
+        name: "2026-01",
+        x: [0, 1, 2, 3, 4, 5],
+        y: [100, 52.36, 56.02, 51.83, 58.12, 32.98],
+        mode: "lines+markers",
+        type: "scatter"
+    },
+    {
+        name: "2026-02",
+        x: [0, 1, 2, 3, 4],
+        y: [100, 57.52, 56.57, 54.29, 30.67],
+        mode: "lines+markers",
+        type: "scatter"
+    },
+    {
+        name: "2026-03",
+        x: [0, 1, 2, 3],
+        y: [100, 57.45, 57.76, 29.03],
+        mode: "lines+markers",
+        type: "scatter"
+    },
+    {
+        name: "2026-04",
+        x: [0, 1, 2],
+        y: [100, 56.93, 28.80],
+        mode: "lines+markers",
+        type: "scatter"
+    },
+    {
+        name: "2026-05",
+        x: [0, 1],
+        y: [100, 34.62],
+        mode: "lines+markers",
+        type: "scatter"
+    },
+    {
+        name: "2026-06",
+        x: [0],
+        y: [100],
+        mode: "lines+markers",
+        type: "scatter"
+    }
+];
+
+Plotly.newPlot(
+    "cohort-chart",
+    cohortTraces,
+    {
+        ...chartLayout,
+        title: "Monthly Cohort Retention Trend",
+        xaxis: {
+            title: "Months since first observed transaction",
+            dtick: 1,
+            gridcolor: "#283442"
+        },
+        yaxis: {
+            title: "Retained customers (%)",
+            range: [0, 105],
+            gridcolor: "#283442"
+        },
+        legend: {
+            orientation: "h",
+            y: -0.25
+        },
+        margin: {
+            l: 55,
+            r: 25,
+            t: 55,
+            b: 75
+        }
+    },
+    chartConfig
+);
+
+</script>
+
+</body>
+</html>
+}
+header {
+  padding: 35px 5%;
+  background: linear-gradient(120deg, #10243b, #17264b);
+  border-bottom: 1px solid #263b55;
+}
+header h1 { margin: 0 0 10px; font-size: 30px; }
+header p { color: #b8c9dd; margin: 0; }
+main { max-width: 1400px; margin: auto; padding: 25px; }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.kpi, .panel {
+  background: #101E31;
+  border: 1px solid #263b55;
+  border-radius: 13px;
+  padding: 20px;
+}
+.kpi span { color: #a9bbd0; font-size: 13px; }
+.kpi h2 { color: #22D3EE; margin: 12px 0 0; font-size: 25px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 18px;
+}
+.panel h2 { font-size: 18px; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th, .data-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #263b55;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #91a6bd;
+  font-size: 12px;
+}
+@media(max-width: 520px) {
+  main { padding: 12px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>PesaPap Growth Analytics</h1>
+  <p>Digital payments performance, customer engagement and growth intelligence</p>
+</header>
+<main>
+  <section class="kpis">
+    <div class="kpi"><span>Total Transaction Value</span>
+      <h2>KES 10,956,778</h2></div>
+    <div class="kpi"><span>Total Transactions</span>
+      <h2>8,263</h2></div>
+    <div class="kpi"><span>Active Customers</span>
+      <h2>2,716</h2></div>
+    <div class="kpi"><span>Average Transaction Value</span>
+      <h2>KES 1,326.00</h2></div>
+  </section>
+  <section class="grid">
+    <div class="panel"><div style="height:380px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="e12d8dbb-3f2b-4359-ad9f-d487af71c044" class="plotly-graph-div" style="height:100%; width:100%;"></div>
+  </section>
+  <div style="height:380px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="e12d8dbb-3f2b-4359-ad9f-d487af71c044" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e12d8dbb-3f2b-4359-ad9f-d487af71c044")) {                    Plotly.newPlot(                        "e12d8dbb-3f2b-4359-ad9f-d487af71c044",                        [{"marker":{"color":"#22D3EE"},"name":"Transactions","x":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"y":{"dtype":"i2","bdata":"3QBnA8cFWAirCTkE"},"type":"bar","xaxis":"x","yaxis":"y"},{"line":{"color":"#A78BFA","width":3},"mode":"lines+markers","name":"Transaction value","x":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06"],"y":{"dtype":"f8","bdata":"AAAAAIxkEUEAAAAAZmcxQQAAAABydD1BAAAAAAxvRUEAAAAARaxJQQAAAABNxDVB"},"type":"scatter","xaxis":"x","yaxis":"y2"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.94]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Transaction count"}},"yaxis2":{"anchor":"x","overlaying":"y","side":"right","title":{"text":"Transaction value (KES)"}},"title":{"text":"Monthly Transaction Performance","font":{"size":17}},"font":{"color":"#E5EEF8","family":"Arial"},"margin":{"l":35,"r":25,"t":55,"b":40},"legend":{"orientation":"h","y":-0.2},"paper_bgcolor":"#07111F","plot_bgcolor":"#101E31","height":380},                        {"responsive": true}                    )                };            </script>        </div>
+<div style="height:380px; width:100%;">                            <div id="630d845f-2aed-4a35-aaea-390e38b7c005" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("630d845f-2aed-4a35-aaea-390e38b7c005")) {                    Plotly.newPlot(                        "630d845f-2aed-4a35-aaea-390e38b7c005",                        [{"hovertemplate":"Product=%{x}\u003cbr\u003eValue (KES)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Send Money","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"Send Money","orientation":"v","showlegend":true,"textposition":"auto","x":["Send Money"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAgOwqTUE="},"yaxis":"y","type":"bar"},{"hovertemplate":"Product=%{x}\u003cbr\u003eValue (KES)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Airtime","marker":{"color":"#EF553B","pattern":{"shape":""}},"name":"Airtime","orientation":"v","showlegend":true,"textposition":"auto","x":["Airtime"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAAvBSEE="},"yaxis":"y","type":"bar"},{"hovertemplate":"Product=%{x}\u003cbr\u003eValue (KES)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Bill Pay","marker":{"color":"#00cc96","pattern":{"shape":""}},"name":"Bill Pay","orientation":"v","showlegend":true,"textposition":"auto","x":["Bill Pay"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAKhMQUE="},"yaxis":"y","type":"bar"},{"hovertemplate":"Product=%{x}\u003cbr\u003eValue (KES)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Merchant Pay","marker":{"color":"#ab63fa","pattern":{"shape":""}},"name":"Merchant Pay","orientation":"v","showlegend":true,"textposition":"auto","x":["Merchant Pay"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAKu+OEE="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Product"},"categoryorder":"array","categoryarray":["Send Money","Airtime","Bill Pay","Merchant Pay"]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Value (KES)"}},"legend":{"title":{"text":"Product"},"tracegroupgap":0,"orientation":"h","y":-0.2},"title":{"text":"Transaction Value by Product","font":{"size":17}},"barmode":"relative","font":{"color":"#E5EEF8","family":"Arial"},"margin":{"l":35,"r":25,"t":55,"b":40},"paper_bgcolor":"#07111F","plot_bgcolor":"#101E31","height":380},                        {"responsive": true}                    )                };            </script>        </div>
+<div style="height:380px; width:100%;">                            <div id="c36174a4-1323-4e66-b0ce-69288662e026" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("c36174a4-1323-4e66-b0ce-69288662e026")) {                    Plotly.newPlot(                        "c36174a4-1323-4e66-b0ce-69288662e026",                        [{"hovertemplate":"County=%{x}\u003cbr\u003eValue (KES)=%{marker.color}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":{"dtype":"f8","bdata":"AAAAgJKkQkEAAAAAOcBBQQAAAACiVEBBAAAAAPtVP0EAAAAAFGc+QQ=="},"coloraxis":"coloraxis","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"textposition":"auto","x":["Mombasa","Nairobi","Nakuru","Kisumu","Eldoret"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAgJKkQkEAAAAAOcBBQQAAAACiVEBBAAAAAPtVP0EAAAAAFGc+QQ=="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"County"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Value (KES)"}},"coloraxis":{"colorbar":{"title":{"text":"Value (KES)"}},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"legend":{"tracegroupgap":0,"orientation":"h","y":-0.2},"title":{"text":"Transaction Value by County","font":{"size":17}},"barmode":"relative","font":{"color":"#E5EEF8","family":"Arial"},"margin":{"l":35,"r":25,"t":55,"b":40},"paper_bgcolor":"#07111F","plot_bgcolor":"#101E31","height":380},                        {"responsive": true}                    )                };            </script>        </div>
+<div style="height:380px; width:100%;">                            <div id="f8ca1d9e-f6ef-4910-8428-4b0ed8f20632" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("f8ca1d9e-f6ef-4910-8428-4b0ed8f20632")) {                    Plotly.newPlot(                        "f8ca1d9e-f6ef-4910-8428-4b0ed8f20632",                        [{"hovertemplate":"Channel=%{x}\u003cbr\u003eValue (KES)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Search","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"Search","orientation":"v","showlegend":true,"textposition":"auto","x":["Search"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAG10RkE="},"yaxis":"y","type":"bar"},{"hovertemplate":"Channel=%{x}\u003cbr\u003eValue (KES)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Referral","marker":{"color":"#EF553B","pattern":{"shape":""}},"name":"Referral","orientation":"v","showlegend":true,"textposition":"auto","x":["Referral"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAAPKkREE="},"yaxis":"y","type":"bar"},{"hovertemplate":"Channel=%{x}\u003cbr\u003eValue (KES)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Agent","marker":{"color":"#00cc96","pattern":{"shape":""}},"name":"Agent","orientation":"v","showlegend":true,"textposition":"auto","x":["Agent"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAgLqGREE="},"yaxis":"y","type":"bar"},{"hovertemplate":"Channel=%{x}\u003cbr\u003eValue (KES)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Social","marker":{"color":"#ab63fa","pattern":{"shape":""}},"name":"Social","orientation":"v","showlegend":true,"textposition":"auto","x":["Social"],"xaxis":"x","y":{"dtype":"f8","bdata":"AAAAgNv3Q0E="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Channel"},"categoryorder":"array","categoryarray":["Search","Referral","Agent","Social"]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Value (KES)"}},"legend":{"title":{"text":"Channel"},"tracegroupgap":0,"orientation":"h","y":-0.2},"title":{"text":"Acquisition Channel Performance","font":{"size":17}},"barmode":"relative","font":{"color":"#E5EEF8","family":"Arial"},"margin":{"l":35,"r":25,"t":55,"b":40},"paper_bgcolor":"#07111F","plot_bgcolor":"#101E31","height":380},                        {"responsive": true}                    )                };            </script>        </div>
+<div style="height:380px; width:100%;">                            <div id="21e2a448-82e3-42e1-b494-b189436012c3" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("21e2a448-82e3-42e1-b494-b189436012c3")) {                    Plotly.newPlot(                        "21e2a448-82e3-42e1-b494-b189436012c3",                        [{"hovertemplate":"Experiment group=%{x}\u003cbr\u003eConversion (%)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"A","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"A","orientation":"v","showlegend":true,"textposition":"auto","texttemplate":"%{y:.2f}","x":["A"],"xaxis":"x","y":{"dtype":"f8","bdata":"287mGbrtJEA="},"yaxis":"y","type":"bar"},{"hovertemplate":"Experiment group=%{x}\u003cbr\u003eConversion (%)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"B","marker":{"color":"#EF553B","pattern":{"shape":""}},"name":"B","orientation":"v","showlegend":true,"textposition":"auto","texttemplate":"%{y:.2f}","x":["B"],"xaxis":"x","y":{"dtype":"f8","bdata":"gXnppAGeK0A="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Experiment group"},"categoryorder":"array","categoryarray":["A","B"]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Conversion (%)"}},"legend":{"title":{"text":"Experiment group"},"tracegroupgap":0,"orientation":"h","y":-0.2},"title":{"text":"Onboarding Experiment Conversion Rate","font":{"size":17}},"barmode":"relative","font":{"color":"#E5EEF8","family":"Arial"},"margin":{"l":35,"r":25,"t":55,"b":40},"paper_bgcolor":"#07111F","plot_bgcolor":"#101E31","height":380},                        {"responsive": true}                    )                };            </script>        </div>
+<div style="height:380px; width:100%;">                            <div id="f4c67749-27fc-4c13-ae58-dd62f77605c6" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("f4c67749-27fc-4c13-ae58-dd62f77605c6")) {                    Plotly.newPlot(                        "f4c67749-27fc-4c13-ae58-dd62f77605c6",                        [{"bingroup":"x","hovertemplate":"Transaction amount (KES)=%{x}\u003cbr\u003ecount=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"","nbinsx":35,"orientation":"v","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAADgekAAAAAAAHSTQAAAAAAA0HdAAAAAAADMpkAAAAAAAOysQAAAAAAAoHRAAAAAAAB2pkAAAAAAABqnQAAAAAAA+IJAAAAAAACggkAAAAAAAHSWQAAAAAAArKRAAAAAAAAckkAAAAAAAHiAQAAAAAAAQG1AAAAAAADCpEAAAAAAACBgQAAAAAAA6J5AAAAAAAAAc0AAAAAAAGiUQAAAAAAA0HtAAAAAAACoh0AAAAAAABSUQAAAAAAAyJlAAAAAAAAgg0AAAAAAADyVQAAAAAAACJ9AAAAAAACIkEAAAAAAACB9QAAAAAAANqpAAAAAAADwmkAAAAAAABCcQAAAAAAAnbBAAAAAAADQiEAAAAAAAGBzQAAAAAAAYIlAAAAAAABgfkAAAAAAACKlQAAAAABASNBAAAAAAABIlUAAAAAAAFCTQAAAAAAAdJJAAAAAAAD4rUAAAAAAAAiSQAAAAAAA4GZAAAAAAACgi0AAAAAAAGByQAAAAAAAcLVAAAAAAAAAgkAAAAAAALiNQAAAAAAAIHlAAAAAAABgfUAAAAAAACB3QAAAAAAAiIpAAAAAAAAckEAAAAAAAMyYQAAAAAAAQHJAAAAAAABcqkAAAAAAAEBnQAAAAAAAEJNAAAAAAABYgUAAAAAAAPyRQAAAAAAAoHtAAAAAAAA4iUAAAAAAAB6yQAAAAAAAr7BAAAAAAACQjEAAAAAAAECHQAAAAAAAPrBAAAAAAABAc0AAAAAAACCSQAAAAAAAeqhAAAAAAACAU0AAAAAAAJB1QAAAAAAAAIZAAAAAAABAWkAAAAAAAEiXQAAAAAAAgqBAAAAAAABQmkAAAAAAABy2QAAAAAAAwIJAAAAAAABGpUAAAAAAAHB3QAAAAAAAOIpAAAAAAACwhkAAAAAAADmxQAAAAAAAiIZAAAAAAACAiUAAAAAAAMB2QAAAAAAA2IhAAAAAAADSrEAAAAAAAJiNQAAAAAAAzJVAAAAAAACAakAAAAAAABKgQAAAAAAAaqlAAAAAAABAf0AAAAAAALSQQAAAAAAAUINAAAAAAADYiUAAAAAAAHCQQAAAAAAAGJNAAAAAAADAZkAAAAAAAP6gQAAAAAAAIGRAAAAAAABwrEAAAAAAAEB3QAAAAAAAiKZAAAAAAADgYkAAAAAAAGSjQAAAAAAAcHZAAAAAAABYiEAAAAAAAGCaQAAAAAAAEqpAAAAAAABQeUAAAAAAACiHQAAAAAAAwHxAAAAAAAAAeEAAAAAAAJigQAAAAAAAaJpAAAAAAAAYq0AAAAAAAACoQAAAAAAAzKlAAAAAAAAgZUAAAAAAALCdQAAAAAAAbJBAAAAAAACqr0AAAAAAAJiEQAAAAAAAEHZAAAAAAABIi0AAAAAAACBlQAAAAAAAcH1AAAAAAACMkkAAAAAAAHSbQAAAAAAABKFAAAAAAACohkAAAAAAAHBwQAAAAAAAyIRAAAAAAADgYkAAAAAAADBxQAAAAAAAYH5AAAAAAADAuEAAAAAAANCUQAAAAAAApJdAAAAAAAAwh0AAAAAAAHSrQAAAAAAAIItAAAAAAADckEAAAAAAANCRQAAAAAAAQINAAAAAAADYi0AAAAAAAMyfQAAAAAAA7KNAAAAAAABwkEAAAAAAAPiIQAAAAAAAQG1AAAAAAAAojEAAAAAAAHSiQAAAAAAAdJJAAAAAAAAwdEAAAAAAAJiIQAAAAAAATJdAAAAAAAAQeUAAAAAAAFCIQAAAAAAAsH5AAAAAAAAgdEAAAAAAADB+QAAAAAAAkI5AAAAAAADgekAAAAAAAMBzQAAAAAAApJNAAAAAAACwdUAAAAAAAAvGQAAAAAAA6I1AAAAAAACMk0AAAAAAANB9QAAAAAAAiJhAAAAAAADgbUAAAAAAAJqkQAAAAAAAkH9AAAAAAABEmEAAAAAAAIB9QAAAAAAAAGtAAAAAAAC8uUAAAAAAAGy9QAAAAAAA5JNAAAAAAAAQd0AAAAAAAAKwQAAAAAAA4HBAAAAAAACAhUAAAAAAAICcQAAAAAAAOJBAAAAAAACoikAAAAAAgNvBQAAAAAAA0IZAAAAAAAAQeEAAAAAAADyVQAAAAAAAYGJAAAAAAAA6sUAAAAAAALB+QAAAAAAAMJRAAAAAAABgfUAAAAAAAHKjQAAAAAAAyIlAAAAAAAAkkUAAAAAAAKiVQAAAAAAAKJxAAAAAAACQekAAAAAAAPidQAAAAAAAyI1AAAAAAABYgEAAAAAAAPB1QAAAAAAA1JFAAAAAAABIokAAAAAAADycQAAAAAAAmJRAAAAAAABeoUAAAAAAAEiSQAAAAAAAIIpAAAAAAAAgfUAAAAAAAMB0QAAAAAAAQFVAAAAAAAAYmEAAAAAAAHBzQAAAAAAAwHxAAAAAAABQl0AAAAAAACiKQAAAAAAASJtAAAAAAABIgEAAAAAAAABqQAAAAAAAIGpAAAAAAADYi0AAAAAAAGCFQAAAAAAAqIpAAAAAAABQlEAAAAAAALSQQAAAAAAAEH9AAAAAAACog0AAAAAAAIiEQAAAAAAAwGxAAAAAAAC0l0AAAAAAAKiPQAAAAAAAMJJAAAAAAAAQokAAAAAAALicQAAAAAAAqqBAAAAAAAAIkEAAAAAAAKSlQAAAAAAAOI9AAAAAAACAbkAAAAAAAEiKQAAAAAAA6IdAAAAAAAAYg0AAAAAAAM6lQAAAAAAA7LpAAAAAAAAOp0AAAAAAADCKQAAAAAAAHJBAAAAAAADgi0AAAAAAALqpQAAAAAAAvqVAAAAAAAAAjUAAAAAAAISeQAAAAAAASIpAAAAAAADwkkAAAAAAAIiSQAAAAAAALKNAAAAAAAAwcUAAAAAAAKB5QAAAAAAA2IhAAAAAAABYkUAAAAAAAAiJQAAAAAAAqJZAAAAAAACsmUAAAAAAAAiXQAAAAAAAMKdAAAAAAAB4ikAAAAAAABytQAAAAAAAyIlAAAAAAAAMrEAAAAAAAHCTQAAAAAAAlqRAAAAAAAAmokAAAAAAACiDQAAAAAAAHJlAAAAAAADgnUAAAAAAAEyjQAAAAAAAVJFAAAAAAABwfEAAAAAAAKSgQAAAAAAAcHZAAAAAAABwj0AAAAAAAISbQAAAAAAAXLBAAAAAAACgeUAAAAAAAHiWQAAAAAAAgH1AAAAAAACwi0AAAAAAAACGQAAAAAAAGIxAAAAAAAA6qEAAAAAAAPCcQAAAAAAAeItAAAAAAADIjEAAAAAAAMB4QAAAAAAAnqBAAAAAAAC4gkAAAAAAAOiQQAAAAAAApqFAAAAAAACElkAAAAAAAEBlQAAAAAAANJRAAAAAAABAbEAAAAAAAIyuQAAAAAAAoGZAAAAAAABkqUAAAAAAADSQQAAAAAAAUHBAAAAAAADUpUAAAAAAAJ6pQAAAAAAA+JVAAAAAAAC4p0AAAAAAAMB9QAAAAAAA+qJAAAAAAACQikAAAAAAAOCAQAAAAAAArJ5AAAAAAADIi0AAAAAAAMBkQAAAAAAAQH5AAAAAAADAdEAAAAAAAGiDQAAAAAAAqIFAAAAAAADQkkAAAAAAAFiBQAAAAAAAYGRAAAAAAABYlkAAAAAAAASiQAAAAAAAmqtAAAAAAABUr0AAAAAAAGB+QAAAAAAA4GhAAAAAAACwiUAAAAAAAGBvQAAAAAAAyIBAAAAAAAAQekAAAAAAAECaQAAAAAAAmqRAAAAAAADYjEAAAAAAABB+QAAAAAAAsHxAAAAAAACQfkAAAAAAAOBjQAAAAAAAqJlAAAAAAABAYkAAAAAAAMBfQAAAAAAAgHdAAAAAAABwc0AAAAAAAICBQAAAAAAAzJdAAAAAAADgo0AAAAAAAFahQAAAAAAA6JJAAAAAAAAIpkAAAAAAADCPQAAAAAAAoJBAAAAAAABYlkAAAAAAABCKQAAAAAAAoH9AAAAAAAAIikAAAAAAADB3QAAAAAAAYHVAAAAAAAAGpkAAAAAAAPB+QAAAAAAA+I9AAAAAAADmpEAAAAAAADCTQAAAAACATcNAAAAAAADAU0AAAAAAAMBzQAAAAAAAuItAAAAAAADwgUAAAAAAANySQAAAAAAAEHhAAAAAAAAAbUAAAAAAAOB2QAAAAAAAzJpAAAAAAADIhEAAAAAAAISVQAAAAAAADKZAAAAAAADgakAAAAAAANyZQAAAAAAAXJdAAAAAAACYj0AAAAAAAIiVQAAAAAAA5KJAAAAAAACYpkAAAAAAANiXQAAAAAAAVKBAAAAAAAAkoEAAAAAAAJBxQAAAAAAACJBAAAAAAABIiEAAAAAAAPiMQAAAAAAAKJxAAAAAAABAU0AAAAAAAJiBQAAAAAAAcHFAAAAAAADwk0AAAAAAAEK4QAAAAAAAUHZAAAAAAADgcUAAAAAAABiOQAAAAAAA2IlAAAAAAADUlkAAAAAAAEikQAAAAAAAKJdAAAAAAABAckAAAAAAANB5QAAAAAAAUHVAAAAAAABQf0AAAAAAAOyhQAAAAAAAQGZAAAAAAABogkAAAAAAAAS1QAAAAAAAQGpAAAAAAACAkUAAAAAAAEB0QAAAAAAAOIpAAAAAAADQckAAAAAAAPiDQAAAAAAA6JdAAAAAAADQo0AAAAAAAFClQAAAAAAA0IhAAAAAAABggEAAAAAAAEBpQAAAAAAACItAAAAAAAAgYEAAAAAAANB+QAAAAAAAIHJAAAAAAADQfEAAAAAAANCBQAAAAAAAQHhAAAAAAACQeUAAAAAAAHBxQAAAAAAA4IVAAAAAAAAMlUAAAAAAAICCQAAAAAAAoHNAAAAAAACskEAAAAAAAIysQAAAAAAAwKNAAAAAAADQmEAAAAAAAHCPQAAAAAAA\u002fKVAAAAAAABgZkAAAAAAADBxQAAAAAAA2JVAAAAAAABeo0AAAAAAANSfQAAAAAAAIKJAAAAAAABIhEAAAAAAAGB4QAAAAAAAMHBAAAAAAAAAokAAAAAAABCLQAAAAAAAQJ5AAAAAAAAoi0AAAAAAAABpQAAAAAAAzJpAAAAAAIDfxkAAAAAAAMihQAAAAAAAEIlAAAAAAADAc0AAAAAAAPu3QAAAAAAAWKdAAAAAAAAWpEAAAAAAAKBgQAAAAAAAgIdAAAAAAAComEAAAAAAAFiFQAAAAAAAiJFAAAAAAADghEAAAAAAAHiLQAAAAAAAcI1AAAAAAAAgc0AAAAAAADyXQAAAAAAAlJVAAAAAAAA4lkAAAAAAANB6QAAAAAAAAHdAAAAAAABkk0AAAAAAAFiBQAAAAAAA4HhAAAAAAAC4j0AAAAAAAOB3QAAAAAAAwIBAAAAAAACwd0AAAAAAALSYQAAAAAAA0IhAAAAAAABUo0AAAAAAADCBQAAAAAAAhrJAAAAAAADAZkAAAAAAAHCSQAAAAAAAB7dAAAAAAAD4mkAAAAAAADSRQAAAAAAAyKlAAAAAAABsl0AAAAAAAPiGQAAAAAAAsJZAAAAAAAD8lkAAAAAAADyRQAAAAAAA4G5AAAAAAADggEAAAAAAAPB6QAAAAAAAA7ZAAAAAAABIhEAAAAAAAKCLQAAAAAAAwFpAAAAAAADog0AAAAAAADiRQAAAAAAAqIVAAAAAAACInUAAAAAAAHB5QAAAAAAAOKFAAAAAAACgpEAAAAAAALi1QAAAAAAAYI5AAAAAAADYjEAAAAAAABBxQAAAAAAAfJlAAAAAAAAIgkAAAAAAALB9QAAAAAAAiKtAAAAAAABMnkAAAAAAAEB4QAAAAAAAKJRAAAAAAABAikAAAAAAAGSnQAAAAAAAcHxAAAAAAACOpUAAAAAAAACPQAAAAAAAQItAAAAAAAAgfUAAAAAAADyVQAAAAAAAgHRAAAAAAABwe0AAAAAAAFB+QAAAAAAAuIFAAAAAAAC0kkAAAAAAAAyVQAAAAAAAmIBAAAAAAADQrkAAAAAAAKCGQAAAAAAAcHBAAAAAAAAwkUAAAAAAAE6rQAAAAAAANJhAAAAAAADMl0AAAAAAACKhQAAAAAAAMJFAAAAAAADYlkAAAAAAANyfQAAAAAAAiJFAAAAAAADwgUAAAAAAAECXQAAAAAAA2KBAAAAAAAB4gEAAAAAAAAiZQAAAAAAAVJZAAAAAAADoikAAAAAAAFSmQAAAAAAAbJ9AAAAAAADgfkAAAAAAACS4QAAAAAAA\u002fKpAAAAAAABapkAAAAAAAHitQAAAAAAAmrhAAAAAAAA4nEAAAAAAAMiWQAAAAAAAEHtAAAAAAABIh0AAAAAAAJSkQAAAAAAAVKBAAAAAAAAogUAAAAAAADCMQAAAAAAAUH1AAAAAAAC0kEAAAAAAAKBuQAAAAAAADKVAAAAAAAB4hEAAAAAAAAB0QAAAAAAASItAAAAAAAColkAAAAAAAEBtQAAAAAAAUJ1AAAAAAAAQfUAAAAAAAMiuQAAAAAAAOIBAAAAAAADgjUAAAAAAAESTQAAAAAAAiIlAAAAAAAAQfEAAAAAAAIB8QAAAAAAAUIdAAAAAAAAcokAAAAAAAMCNQAAAAAAAqI9AAAAAAADghUAAAAAAAMSQQAAAAAAAoGhAAAAAAACMl0AAAAAAAKBjQAAAAAAAsJVAAAAAAADAd0AAAAAAANiaQAAAAAAAdJZAAAAAAADclEAAAAAAAPSTQAAAAAAA8KRAAAAAAADInkAAAAAAAHiNQAAAAAAADJlAAAAAAACgf0AAAAAAAAB3QAAAAAAAsH9AAAAAAADYiEAAAAAAAGCGQAAAAAAAcJVAAAAAAAD8nEAAAAAAANB+QAAAAAAA4IZAAAAAAABcnUAAAAAAAEiRQAAAAAAAIIlAAAAAAACQd0AAAAAAAEBoQAAAAAAA5JJAAAAAAABckEAAAAAAALCFQAAAAAAAzJ9AAAAAAAAwcEAAAAAAACBvQAAAAAAA4IlAAAAAAACAoEAAAAAAAHiMQAAAAAAAOI1AAAAAAADAekAAAAAAADCJQAAAAAAAkHhAAAAAAADokkAAAAAAANiJQAAAAAAAAHdAAAAAAADgkEAAAAAAACiIQAAAAAAAwIdAAAAAAADmpUAAAAAAAOB+QAAAAAAAgKlAAAAAAAD4lkAAAAAAAGBoQAAAAAAARK5AAAAAAADMlEAAAAAAAByfQAAAAAAAiItAAAAAAAAwhEAAAAAAACCVQAAAAAAA4HhAAAAAAADwdUAAAAAAANCQQAAAAAAAmJhAAAAAAABIg0AAAAAAAIiEQAAAAAAAcIpAAAAAAAD4k0AAAAAAAJSTQAAAAAAAwGVAAAAAAAAQhEAAAAAAALBxQAAAAAAAOItAAAAAAACitkAAAAAAAEuxQAAAAACAsMFAAAAAAAANw0AAAAAAAPiVQAAAAAAAmIFAAAAAAADYiEAAAAAAAHB6QAAAAAAAOJJAAAAAAABohUAAAAAAAIiFQAAAAAAAiIVAAAAAAACQdUAAAAAAAECVQAAAAAAA1JNAAAAAAABwikAAAAAAACCIQAAAAAAAoG9AAAAAAAAkkkAAAAAAAPCUQAAAAAAARqhAAAAAAADkpEAAAAAAAEBWQAAAAAAAUJ9AAAAAAACorkAAAAAAANCCQAAAAAAAYJ5AAAAAAABAi0AAAAAAAPB5QAAAAAAAAI1AAAAAAADwfUAAAAAAAOyZQAAAAAAACJJAAAAAAAAgckAAAAAAAKBiQAAAAAAAFJpAAAAAAAD0lEAAAAAAALB7QAAAAAAAUHlAAAAAAACAfUAAAAAAAPyYQAAAAAAA2J1AAAAAAABkwEAAAAAAAEiKQAAAAAAAIHxAAAAAAABQdkAAAAAAAOBoQAAAAAAA8HlAAAAAAACAXkAAAAAAALBzQAAAAAAAmI9AAAAAAAAgc0AAAAAAALCGQAAAAAAAoIZAAAAAAAAIqUAAAAAAAL6mQAAAAAAAEHJAAAAAAADghUAAAAAAAKiMQAAAAAAAIHlAAAAAAAAQlUAAAAAAANB0QAAAAAAAuqNAAAAAAADAcEAAAAAAAHyTQAAAAAAAGI1AAAAAAAAsqkAAAAAAAOCLQAAAAAAA6IhAAAAAAAAgZ0AAAAAAAAuwQAAAAAAASLVAAAAAAAA4h0AAAAAAALiBQAAAAAAAWJNAAAAAAABclUAAAAAAAHB\u002fQAAAAAAA1LRAAAAAAABon0AAAAAAACB7QAAAAAAAMHRAAAAAAAAQcEAAAAAAAPyYQAAAAAAAgIRAAAAAAADkkkAAAAAAAABcQAAAAAAAoHtAAAAAAADQcEAAAAAAAKm8QAAAAAAAYJxAAAAAAACCqUAAAAAAABB2QAAAAAAA4HFAAAAAAADuoEAAAAAAAHB4QAAAAAAAFJZAAAAAAAAAV0AAAAAAAJCWQAAAAAAAHJhAAAAAAABwe0AAAAAAAJCrQAAAAAAAkKBAAAAAAACkmkAAAAAAAOSfQAAAAAAAcHhAAAAAAABMkUAAAAAAAGybQAAAAAAAmItAAAAAAAD0kEAAAAAAACybQAAAAAAAuJdAAAAAAADwe0AAAAAAAMyVQAAAAAAAsKBAAAAAAAAQeEAAAAAAAMySQAAAAAAAAElAAAAAAABIiUAAAAAAAOCZQAAAAAAAWbNAAAAAAACYjkAAAAAAAAiOQAAAAAAAfJdAAAAAAAAAb0AAAAAAAKCYQAAAAAAAYGVAAAAAAAB4gkAAAAAAAKKpQAAAAAAA8HlAAAAAAAB8nkAAAAAAAPBwQAAAAAAAWJpAAAAAAADwkUAAAAAAAOCEQAAAAAAAdJJAAAAAAACskkAAAAAAAGieQAAAAAAAAF9AAAAAAABQdUAAAAAAAHiFQAAAAAAAAGBAAAAAAACQiEAAAAAAABanQAAAAAAAKJJAAAAAAAA4qkAAAAAAAJKmQAAAAAAAAJRAAAAAAABwjkAAAAAAAIyeQAAAAAAAgJpAAAAAAABIgEAAAAAAAHCDQAAAAAAASJNAAAAAAADipEAAAAAAAKCQQAAAAAAANKBAAAAAAIBFwEAAAAAAAMCOQAAAAAAA+IhAAAAAAAD8m0AAAAAAAFSRQAAAAAAAKJVAAAAAAACImUAAAAAAAHiMQAAAAAAAoIdAAAAAAADQmUAAAAAAAOBmQAAAAAAAYJ1AAAAAAAAgeEAAAAAAACCJQAAAAAAAfJFAAAAAAAAwokAAAAAAAByQQAAAAAAAwHdAAAAAAAAghkAAAAAAADiGQAAAAAAA8JFAAAAAAABAdEAAAAAAAFBwQAAAAAAA0J1AAAAAAACgbkAAAAAAAHB1QAAAAAAAwHNAAAAAAAAAjEAAAAAAAFieQAAAAAAABKJAAAAAAACgd0AAAAAAAPCDQAAAAAAAMHxAAAAAAACQfkAAAAAAAJKgQAAAAAAAAJNAAAAAAABoi0AAAAAAAKiFQAAAAAAAxqBAAAAAAABglkAAAAAAAAiHQAAAAAAA+KBAAAAAAABogkAAAAAAAIiOQAAAAAAA8JtAAAAAAABYhUAAAAAAAOiAQAAAAAAAAFhAAAAAAABwhkAAAAAAAKCPQAAAAAAApJ9AAAAAAACUoEAAAAAAAIB+QAAAAAAALJNAAAAAAACohEAAAAAAAF6gQAAAAAAAgHxAAAAAAADwh0AAAAAAAKBvQAAAAAAA0I1AAAAAAAAwn0AAAAAAADybQAAAAAAAEKFAAAAAAAAwiEAAAAAAAPyWQAAAAAAA\u002fJVAAAAAAAAIlEAAAAAAAHCAQAAAAAAArJBAAAAAAABAlEAAAAAAALB1QAAAAAAAYJNAAAAAAAC4ikAAAAAAALSSQAAAAAAAXJ9AAAAAAACggUAAAAAAABByQAAAAAAA2LJAAAAAAACAiEAAAAAAAPCdQAAAAAAApJFAAAAAAACYjUAAAAAAAKBlQAAAAAAAoHtAAAAAAADSoEAAAAAAAEiTQAAAAAAA6JBAAAAAAAAAYEAAAAAAAMBhQAAAAAAAPq5AAAAAAADgl0AAAAAAABynQAAAAAAAiJRAAAAAAAAcnkAAAAAAALyQQAAAAAAA4IJAAAAAAADElUAAAAAAACBsQAAAAAAACI1AAAAAAACUkEAAAAAAAMB5QAAAAAAA4GNAAAAAAACggEAAAAAAABiVQAAAAAAAwKZAAAAAAACSoEAAAAAAAAiGQAAAAAAASJNAAAAAAAAYn0AAAAAAAPG9QAAAAAAAAGVAAAAAAADokUAAAAAAAHBzQAAAAAAAIGJAAAAAAAA4gUAAAAAAgLfJQAAAAAAAgHdAAAAAAABohUAAAAAAAGCXQAAAAAAArJNAAAAAAACogEAAAAAAAPCKQAAAAAAA4GtAAAAAAACokEAAAAAAAOiFQAAAAAAA4H9AAAAAAAD6pEAAAAAAAPiEQAAAAAAAQI1AAAAAAACAcUAAAAAAAOiNQAAAAAAAEIVAAAAAAAD4iEAAAAAAAIiLQAAAAAAAZJZAAAAAAADvskAAAAAAAMSeQAAAAAAA0HNAAAAAAADgc0AAAAAAAIBhQAAAAAAAiq1AAAAAAABYjkAAAAAAAPCOQAAAAAAAVJ1AAAAAAADwlkAAAAAAAKiIQAAAAAAACKVAAAAAAABgokAAAAAAAPicQAAAAAAAMHhAAAAAAABQfkAAAAAAAPyUQAAAAAAAAG5AAAAAAADwgEAAAAAAAM6qQAAAAAAA8IBAAAAAAAAgb0AAAAAAAFiAQAAAAAAAtKxAAAAAAAAoiUAAAAAAAMScQAAAAAAAIHBAAAAAAABwf0AAAAAAAO6yQAAAAAAAeI1AAAAAAADAjEAAAAAAABCSQAAAAAAANqlAAAAAAADog0AAAAAAADyoQAAAAAAA5JZAAAAAAAC4hkAAAAAAALB6QAAAAAAASIVAAAAAAABgYUAAAAAAANiYQAAAAAAAoIRAAAAAAABcnEAAAAAAABCMQAAAAAAAQHdAAAAAAAC0l0AAAAAAANCQQAAAAAAA\u002fqFAAAAAAAD4kUAAAAAAAKiHQAAAAAAAOIZAAAAAAACAakAAAAAAAOSVQAAAAAAANq1AAAAAAABkmUAAAAAAAHiEQAAAAAAAAF5AAAAAAADcqkAAAAAAAGB2QAAAAAAAkIRAAAAAAABAXkAAAAAAAGaoQAAAAAAAAIpAAAAAAACYg0AAAAAAAH2zQAAAAAAA4JVAAAAAAACAcUAAAAAAAABmQAAAAAAAiIRAAAAAAACknUAAAAAAANiAQAAAAAAAgItAAAAAAADgfEAAAAAAAKiBQAAAAAAA4HZAAAAAAABgjUAAAAAAAAiNQAAAAAAAoJpAAAAAAACgmUAAAAAAAICAQAAAAAAAsHhAAAAAAABwdUAAAAAAACCUQAAAAAAAkIFAAAAAAACAU0AAAAAAADBzQAAAAAAAQHhAAAAAAABgmkAAAAAAAKShQAAAAAAA+IlAAAAAAABAgEAAAAAAACBjQAAAAAAAMJ1AAAAAAACgckAAAAAAACCeQAAAAAAAlJJAAAAAAACQg0AAAAAAAHCHQAAAAAAAfJhAAAAAAADQoEAAAAAAAGCjQAAAAAAAoHNAAAAAAADck0AAAAAAAABhQAAAAAAAsH1AAAAAAABAokAAAAAAANyZQAAAAAAAQGxAAAAAAAAAcEAAAAAAALCDQAAAAAAAoHNAAAAAAABElEAAAAAAAPB4QAAAAAAAYHlAAAAAAACAaEAAAAAAAPCvQAAAAAAAAG5AAAAAAACgdEAAAAAAAFScQAAAAAAA1J1AAAAAAADAi0AAAAAAAHCCQAAAAAAAbKBAAAAAAAD0pEAAAAAAANB6QAAAAAAA6JRAAAAAAAAokkAAAAAAAJiXQAAAAAAAyJFAAAAAAACgZkAAAAAAANCSQAAAAAAAwGpAAAAAAAAOpkAAAAAAAEySQAAAAAAA8HFAAAAAAACQmEAAAAAAAGiJQAAAAAAAQJxAAAAAAACQdUAAAAAAAJCbQAAAAAAAkI1AAAAAAADklkAAAAAAAK6kQAAAAAAAIIZAAAAAAAAIkEAAAAAAAIigQAAAAAAAhKBAAAAAAACAcUAAAAAAAEBaQAAAAAAAIHBAAAAAAAAwd0AAAAAAAJCMQAAAAAAA2KNAAAAAAAAoikAAAAAAAIiCQAAAAAAAgJhAAAAAAADAd0AAAAAAAGCNQAAAAAAAoGRAAAAAAADwfkAAAAAAAPaiQAAAAAAAHqpAAAAAAAD4g0AAAAAAANCAQAAAAAAAXbNAAAAAAADYgUAAAAAAAECgQAAAAAAAbJxAAAAAAAAUkkAAAAAAAAiJQAAAAAAAQIpAAAAAAAAYikAAAAAAAMBpQAAAAAAAAHxAAAAAAAAAfkAAAAAAALScQAAAAAAAGINAAAAAAAAgeEAAAAAAALCOQAAAAAAAeJ1AAAAAAACQgEAAAAAAABiAQAAAAAAA+JFAAAAAAADAa0AAAAAAAEBnQAAAAAAAXKhAAAAAAADAckAAAAAAAKiTQAAAAAAAgHlAAAAAAAA6okAAAAAAAIB+QAAAAAAA1JBAAAAAAADAjkAAAAAAAKBkQAAAAAAAdJNAAAAAAADWp0AAAAAAACCqQAAAAAAAWqFAAAAAAADwkkAAAAAAAJySQAAAAAAAWIJAAAAAAACYjkAAAAAAAGCFQAAAAAAAYGlAAAAAAABwfEAAAAAAAMiQQAAAAAAAHrdAAAAAAAA+qEAAAAAAANB1QAAAAAAAoGdAAAAAAACQf0AAAAAAAJChQAAAAAAAHJBAAAAAAABwpUAAAAAAAI6sQAAAAAAAIIZAAAAAAAD4kEAAAAAAAOaqQAAAAAAA8HFAAAAAAACQgUAAAAAAAHSTQAAAAAAAiIBAAAAAAAAkkEAAAAAAAAiGQAAAAAAAwHtAAAAAAACwhEAAAAAAALB\u002fQAAAAAAAzqlAAAAAAAAFsEAAAAAAANq7QAAAAAAAO7FAAAAAAAAckEAAAAAAAFBxQAAAAAAA4HVAAAAAAABOoEAAAAAAAEiDQAAAAAAACqZAAAAAAACoiEAAAAAAANBzQAAAAAAAEH1AAAAAAADAdkAAAAAAAMB2QAAAAAAA5bFAAAAAAACwgEAAAAAAAMBlQAAAAAAAQqBAAAAAAACgeEAAAAAAAHzGQAAAAAAAYIhAAAAAAAAgbkAAAAAAAAajQAAAAAAA8IRAAAAAAABeoUAAAAAAADiJQAAAAAAArqZAAAAAAADsnEAAAAAAACmwQAAAAAAAOJBAAAAAAADAZUAAAAAAAHSiQAAAAAAAoGpAAAAAAABgc0AAAAAAALByQAAAAAAAcJNAAAAAAABAlEAAAAAAAB2zQAAAAAAA7JpAAAAAAAC8nEAAAAAAAABoQAAAAAAAwJVAAAAAAABQh0AAAAAAACifQAAAAAAAkHtAAAAAAACAk0AAAAAAADCKQAAAAAAA0IBAAAAAAABgcUAAAAAAADBzQAAAAACAbcdAAAAAAACAdEAAAAAAANCIQAAAAAAA4I5AAAAAAADckkAAAAAAAFSdQAAAAAAASJFAAAAAAAAge0AAAAAAAEBrQAAAAAAAfJBAAAAAAAAAcEAAAAAAAAiRQAAAAAAACI9AAAAAAACJsUAAAAAAAFyRQAAAAAAAMIdAAAAAAADwi0AAAAAAAGBkQAAAAAAA6ItAAAAAAAA0kUAAAAAAAMBjQAAAAAAA4IxAAAAAAACopUAAAAAAAACJQAAAAAAAiIVAAAAAAACgiUAAAAAAAACIQAAAAAAA8ItAAAAAAAA4p0AAAAAAAEBqQAAAAAAAzJxAAAAAAAA0lkAAAAAAACauQAAAAAAAWJpAAAAAAACQmEAAAAAAAGiDQAAAAAAAlJVAAAAAAACwd0AAAAAAAICxQAAAAAAA2IZAAAAAAAB8mkAAAAAAAOifQAAAAAAAcHhAAAAAAACAdUAAAAAAAOCLQAAAAAAAaKFAAAAAAAAgh0AAAAAAABCLQAAAAAAA3J5AAAAAAAB4nkAAAAAAAMSZQAAAAAAAYGRAAAAAAACYskAAAAAAADqsQAAAAAAAAHpAAAAAAADwnEAAAAAAALSeQAAAAAAA4HVAAAAAAABwfEAAAAAAAFCPQAAAAAAAQqlAAAAAAAAog0AAAAAAADB3QAAAAAAAXJNAAAAAAABMq0AAAAAAAOiPQAAAAAAAIHRAAAAAAAByu0AAAAAAACiGQAAAAAAAkI9AAAAAAADAUUAAAAAAgJnFQAAAAAAAMH9AAAAAAIBtxUAAAAAAACCZQAAAAAAAUI1AAAAAAADUmEAAAAAAgM\u002fAQAAAAAAAoIlAAAAAAACgh0AAAAAAAFCQQAAAAAAAgGtAAAAAAAACokAAAAAAALKqQAAAAAAAYHtAAAAAAACwh0AAAAAAAFKxQAAAAAAAgLVAAAAAAAAQoEAAAAAAAJB7QAAAAAAAZqtAAAAAAAD4hkAAAAAAABSQQAAAAAAAeI9AAAAAAABYhUAAAAAAAA6gQAAAAAAAVJFAAAAAAACkkUAAAAAAAMBrQAAAAAAAqIVAAAAAAABQdkAAAAAAAHSQQAAAAAAAaJZAAAAAAIADwEAAAAAAAEiGQAAAAAAAQHNAAAAAAAAEmEAAAAAAADB8QAAAAAAAgFBAAAAAAAAwiUAAAAAAALCBQAAAAAAAyI1AAAAAAACop0AAAAAAAHiSQAAAAAAAMHlAAAAAAADYhUAAAAAAACCBQAAAAAAA0JJAAAAAAAAQfEAAAAAAACCDQAAAAAAAaINAAAAAAACQkEAAAAAAAFCMQAAAAAAA4I1AAAAAAAAgkkAAAAAAANiYQAAAAAAAeIBAAAAAAAB4gEAAAAAAAIyQQAAAAAAAAFlAAAAAAADoikAAAAAAAM2yQAAAAAAAYKJAAAAAAADAZkAAAAAAADCYQAAAAAAAqrlAAAAAAAAwfEAAAAAAAPiXQAAAAAAAIHJAAAAAAAAAZ0AAAAAAANSTQAAAAAAARJdAAAAAAAAiuEAAAAAAABCQQAAAAAAAoI5AAAAAAADAdEAAAAAAANiUQAAAAAAAeI9AAAAAAAAsm0AAAAAAALKhQAAAAAAAoHFAAAAAAAC4h0AAAAAAABCbQAAAAAAAUH5AAAAAAAB4hUAAAAAAAHCFQAAAAAAA7q1AAAAAAAAgZUAAAAAAAOSRQAAAAAAA8ItAAAAAAABknUAAAAAAAMB\u002fQAAAAAAAAGlAAAAAAAAEkUAAAAAAALB+QAAAAAAASIVAAAAAAABohEAAAAAAAGiFQAAAAAAAcHZAAAAAAAAYkEAAAAAAAPanQAAAAAAAAGZAAAAAAACQgkAAAAAAAJB0QAAAAAAASIdAAAAAAADgjkAAAAAAAJyaQAAAAAAAZJlAAAAAAAA4g0AAAAAAACyhQAAAAAAAYHBAAAAAAAAokEAAAAAAAOCFQAAAAAAAFJtAAAAAAAAqpEAAAAAAAAiJQAAAAAAAIGtAAAAAAACqoUAAAAAAAFCJQAAAAAAAgGBAAAAAAACrtUAAAAAAALybQAAAAAAA0HpAAAAAAACAaUAAAAAAAHyXQAAAAAAA4HZAAAAAAABYikAAAAAAALiNQAAAAAAAwI9AAAAAAAB4g0AAAAAAAMCMQAAAAAAAYqdAAAAAAAAYg0AAAAAAAOBoQAAAAAAAvbFAAAAAAABIhkAAAAAAAHB3QAAAAAAAcHJAAAAAAAAwfkAAAAAAAPiBQAAAAAAAUINAAAAAAACMkEAAAAAAAEBnQAAAAAAAQF9AAAAAAAAIjEAAAAAAAGB6QAAAAAAAYJFAAAAAAACwpUAAAAAAAJyQQAAAAAAANJBAAAAAAAAAd0AAAAAAAFSbQAAAAAAA0HpAAAAAAABgjkAAAAAAAGBlQAAAAAAA2KlAAAAAAADgoUAAAAAAANCgQAAAAAAAwIRAAAAAAACIjkAAAAAAAGyaQAAAAAAAOJFAAAAAAADwgUAAAAAAAHiDQAAAAAAAuIFAAAAAAADwckAAAAAAAECEQAAAAAAAVqNAAAAAAACAjUAAAAAAAJCGQAAAAAAA6JFAAAAAAACAiEAAAAAAAACOQAAAAAAAcH5AAAAAAAACqEAAAAAAAKivQAAAAAAAsHRAAAAAAADAm0AAAAAAAGCPQAAAAAAAAJVAAAAAAABgcUAAAAAAAICTQAAAAAAAMIVAAAAAAADAhkAAAAAAAOBzQAAAAAAAoH9AAAAAAACQf0AAAAAAANybQAAAAAAARqBAAAAAAADDsEAAAAAAAEiNQAAAAAAAwFxAAAAAAACAlkAAAAAAAGB1QAAAAAAAVJRAAAAAAABUnUAAAAAAAECmQAAAAAAA9JdAAAAAAACQckAAAAAAAOBwQAAAAAAAjJZAAAAAAAA4jEAAAAAAAMCNQAAAAAAAoH9AAAAAAADcpUAAAAAAAHiIQAAAAAAALJBAAAAAAAAwjkAAAAAAALydQAAAAAAAGKNAAAAAAAAklEAAAAAAADCBQAAAAAAAiqVAAAAAAAAgbkAAAAAAAOiWQAAAAAAAqIBAAAAAAACYokAAAAAAAIiEQAAAAAAAQIJAAAAAAADAeUAAAAAAAIBiQAAAAAAAYIRAAAAAAAD0pUAAAAAAANyUQAAAAAAAsINAAAAAAACUo0AAAAAAAPCGQAAAAAAAcIZAAAAAAACweEAAAAAAALCUQAAAAAAA4IRAAAAAAABAVEAAAAAAAKSTQAAAAAAAVqZAAAAAAAC4gUAAAAAAAPCbQAAAAAAAwIlAAAAAAACgoUAAAAAAADyTQAAAAAAAtKFAAAAAAACgg0AAAAAAAIB7QAAAAAAAIINAAAAAAACAf0AAAAAAAOCRQAAAAAAAMHNAAAAAAAC4hkAAAAAAAMOxQAAAAAAAKJtAAAAAAADolkAAAAAAAOByQAAAAAAA0HJAAAAAAACAckAAAAAAAMiEQAAAAAAASJFAAAAAAACgd0AAAAAAAFCNQAAAAAAAsJtAAAAAAADgbEAAAAAAACByQAAAAAAAXK9AAAAAAAAwjUAAAAAAAPyTQAAAAAAAIHJAAAAAAABohEAAAAAAAFqpQAAAAAAAwHpAAAAAAABYiEAAAAAAAMBiQAAAAAAAgIRAAAAAAABwmEAAAAAAADB0QAAAAAAAKIhAAAAAAABUm0AAAAAAAMyYQAAAAAAAbLVAAAAAAACAlUAAAAAAADqzQAAAAAAAsIBAAAAAAACge0AAAAAAAHiOQAAAAAAAwJ1AAAAAAADAkEAAAAAAAIiaQAAAAAAAqIhAAAAAAABojUAAAAAAAPB3QAAAAAAAAGBAAAAAAAAgn0AAAAAAANBzQAAAAAAA4JpAAAAAAACAdUAAAAAAAAyeQAAAAAAA0HRAAAAAAAAgY0AAAAAAAACXQAAAAAAAsHVAAAAAAACggEAAAAAAAMBnQAAAAAAAkHpAAAAAAACwf0AAAAAAAICEQAAAAAAAnqFAAAAAAABcmEAAAAAAADCCQAAAAAAA4IFAAAAAAACggEAAAAAAAPCcQAAAAAAAoJdAAAAAAAAolEAAAAAAADyVQAAAAAAAIG5AAAAAAADQg0AAAAAAAKB3QAAAAAAAdqlAAAAAAABWoEAAAAAAABiUQAAAAAAAPJFAAAAAAACNsEAAAAAAAPB8QAAAAAAA0IhAAAAAAABEkEAAAAAAAECHQAAAAAAADKFAAAAAAACQdUAAAAAAAJiPQAAAAAAA4GpAAAAAAADweEAAAAAAAHCAQAAAAAAAUHBAAAAAAABsq0AAAAAAAFB6QAAAAAAAIHhAAAAAAADAXUAAAAAAAFCNQAAAAAAA0qdAAAAAAADAgEAAAAAAABiNQAAAAAAAUIhAAAAAAADQc0AAAAAAAGBlQAAAAAAAVJRAAAAAAACYhEAAAAAAAGymQAAAAAAAMH1AAAAAAAAgdEAAAAAAAFSSQAAAAAAADKBAAAAAAADgekAAAAAAAIBlQAAAAAAAUIpAAAAAAAB0p0AAAAAAAOBqQAAAAAAAYGZAAAAAAAAIk0AAAAAAAMBsQAAAAAAAArxAAAAAAABwmEAAAAAAAAKiQAAAAAAAwIRAAAAAAAAAekAAAAAAAKqhQAAAAAAAuI5AAAAAAAA4kUAAAAAAAMB4QAAAAAAAmJZAAAAAAAB4h0AAAAAAAGCMQAAAAAAAbJBAAAAAAABcnkAAAAAAAFB2QAAAAAAAgqVAAAAAAABQgUAAAAAAAByeQAAAAAAAwItAAAAAAAAcl0AAAAAAALCLQAAAAAAAKItAAAAAAADwokAAAAAAADiOQAAAAAAACIJAAAAAAADwkUAAAAAAAByUQAAAAAAAvqlAAAAAAADYiUAAAAAAABCIQAAAAAAAVKBAAAAAAABwdEAAAAAAACB6QAAAAAAAwHNAAAAAAACwfEAAAAAAAKCFQAAAAAAAuKhAAAAAAADgfUAAAAAAAGiAQAAAAAAAWIFAAAAAAAB4jkAAAAAAAEiAQAAAAAAA2IlAAAAAAABQqEAAAAAAABB0QAAAAAAAurxAAAAAAADgmkAAAAAAAFu1QAAAAAAAqI9AAAAAAABwd0AAAAAAAAB4QAAAAAAAfJNAAAAAAAD4iEAAAAAAANiFQAAAAAAAqqtAAAAAAACgZUAAAAAAACiTQAAAAAAAlJZAAAAAAADomEAAAAAAAOe1QAAAAAAAAJZAAAAAAACwlUAAAAAAAJCLQAAAAAAAnJJAAAAAAAD0m0AAAAAAAAB5QAAAAAAAkIdAAAAAAAAwgEAAAAAAAFCMQAAAAAAA+rdAAAAAAADAkkAAAAAAAGBuQAAAAAAA9JZAAAAAAACFs0AAAAAAAKB4QAAAAAAAqIdAAAAAAACgfkAAAAAAACB8QAAAAAAAgItAAAAAAAAMkEAAAAAAANiRQAAAAAAAIG1AAAAAAACokUAAAAAAAEB+QAAAAAAAcIFAAAAAAAB8lkAAAAAAALB6QAAAAAAAII1AAAAAAABYjkAAAAAAABCBQAAAAAAAoGdAAAAAAADIg0AAAAAAAEBwQAAAAAAAwHZAAAAAAABIgkAAAAAAAAibQAAAAAAAIGdAAAAAAADAhkAAAAAAAHB+QAAAAAAA9JFAAAAAAAAAkEAAAAAAAKSRQAAAAAAA4GFAAAAAAADIi0AAAAAAAGSwQAAAAAAAHJBAAAAAAABkmUAAAAAAABCDQAAAAAAAOIxAAAAAAAA0kEAAAAAAAKiHQAAAAAAADJFAAAAAAABQi0AAAAAAAHB6QAAAAAAAFJBAAAAAAADweEAAAAAAANB7QAAAAAAAbJ1AAAAAAABvuUAAAAAAAAB2QAAAAAAAbKNAAAAAAABwfUAAAAAAAPSYQAAAAAAAsHRAAAAAAAAQhkAAAAAAACByQAAAAAAAOJNAAAAAAABomUAAAAAAALiGQAAAAAAAUJhAAAAAAAAwj0AAAAAAAIBMQAAAAAAA4IlAAAAAAADgn0AAAAAAANSfQAAAAAAAUH9AAAAAAACio0AAAAAAADSTQAAAAAAAYHlAAAAAAABOpkAAAAAAAISQQAAAAAAAcJxAAAAAAAAgf0AAAAAAAHKkQAAAAAAAiIpAAAAAAABoiUAAAAAAAJCRQAAAAAAAOIlAAAAAAAAIjEAAAAAAABiZQAAAAAAA6IlAAAAAAAB+qEAAAAAAAJCQQAAAAAAA6JBAAAAAAACol0AAAAAAAGB9QAAAAAAAfJZAAAAAAABIqUAAAAAAAByWQAAAAAAAaJBAAAAAAADsn0AAAAAAAKCJQAAAAAAA5JtAAAAAAACQpkAAAAAAADiUQAAAAAAAgGVAAAAAAADAd0AAAAAAAHB6QAAAAAAAUINAAAAAAABslEAAAAAAAICJQAAAAAAACJBAAAAAAACgnEAAAAAAAPB8QAAAAAAAk7hAAAAAAADgdUAAAAAAAEBqQAAAAAAAIJBAAAAAAAD4hEAAAAAAANyYQAAAAAAAQIBAAAAAAAAgakAAAAAAABCGQAAAAAAAKIpAAAAAAACQeUAAAAAAAIiFQAAAAAAAqJBAAAAAAADGt0AAAAAAABCLQAAAAAAAXJtAAAAAAABwe0AAAAAAALCEQAAAAAAA2q1AAAAAAABAgUAAAAAAAFioQAAAAAAA\u002fbNAAAAAAAAwgUAAAAAAAPSbQAAAAAAAwHlAAAAAAABYgUAAAAAAAPynQAAAAAAA0H5AAAAAAABAeUAAAAAAAAyWQAAAAAAAEIlAAAAAAABwikAAAAAAAIyQQAAAAAAASJFAAAAAAABAZkAAAAAAABKpQAAAAAAAQqFAAAAAAAD0mUAAAAAAAMBlQAAAAAAAcJNAAAAAAADAckAAAAAAAKB8QAAAAAAAOJBAAAAAAABwl0AAAAAAAKB4QAAAAAAAQIFAAAAAAADwdUAAAAAAAEBkQAAAAAAA2IVAAAAAAABAjUAAAAAAAKCAQAAAAAAAsHJAAAAAAABAYEAAAAAAAMShQAAAAAAA9JpAAAAAAACgi0AAAAAAAJyQQAAAAAAAAGxAAAAAAAAYikAAAAAAALiKQAAAAAAAQHpAAAAAAABao0AAAAAAABiHQAAAAAAAmIRAAAAAAABojkAAAAAAACiEQAAAAAAAQGZAAAAAAAC0mUAAAAAAAGiXQAAAAAAAEIdAAAAAAABAeUAAAAAAAGCIQAAAAAAAFqRAAAAAAAA4gEAAAAAAAOyQQAAAAAAApJFAAAAAAACwhkAAAAAAAOB8QAAAAAAAPJJAAAAAAAAgaEAAAAAAADyTQAAAAAAABJRAAAAAAACIj0AAAAAAAGBtQAAAAAAA0JxAAAAAAAAfs0AAAAAAAPydQAAAAAAA+J9AAAAAAABggEAAAAAAAIBdQAAAAAAAcIxAAAAAAACgYkAAAAAAACyeQAAAAAAAKIhAAAAAAACioUAAAAAAAFCdQAAAAAAAgG1AAAAAAACQiUAAAAAAAOi9QAAAAAAAOJBAAAAAAACAmUAAAAAAACCHQAAAAAAADKhAAAAAAABIj0AAAAAAAGiFQAAAAAAA8H1AAAAAAABkmkAAAAAAAMBrQAAAAAAAkIlAAAAAAAC8m0AAAAAAAOBtQAAAAAAA+IxAAAAAAACQdEAAAAAAABiSQAAAAAAAaINAAAAAAADAeEAAAAAAACiQQAAAAAAAYJFAAAAAAACAfUAAAAAAAPB9QAAAAAAAgIJAAAAAAACepEAAAAAAAECHQAAAAAAAKIhAAAAAAAAQl0AAAAAAAOyZQAAAAAAAKJBAAAAAAACkkUAAAAAAACCTQAAAAAAAJJ1AAAAAAACwjEAAAAAAAKB7QAAAAAAAsINAAAAAAACAY0AAAAAAADCEQAAAAAAAA7BAAAAAAACYhEAAAAAAANiJQAAAAAAAPJZAAAAAAAAQh0AAAAAAAGiaQAAAAAAA4IZAAAAAAADAhkAAAAAAAGCeQAAAAAAAoIBAAAAAAACUoEAAAAAAADCbQAAAAAAAAFtAAAAAAAC4j0AAAAAAACyVQAAAAAAAkItAAAAAAACMkEAAAAAAAGCNQAAAAAAAdJpAAAAAAABqpUAAAAAAADCDQAAAAAAAQIpAAAAAAAAQhEAAAAAAALyuQAAAAAAACIlAAAAAAAB8mkAAAAAAAFySQAAAAAAAXKBAAAAAAADQjkAAAAAAAACVQAAAAAAAoHVAAAAAAAAUk0AAAAAAAKB0QAAAAAAATKdAAAAAAAD4nEAAAAAAACCSQAAAAAAAGJ1AAAAAAABkpkAAAAAAAOyhQAAAAAAAiJFAAAAAAABAY0AAAAAAALyQQAAAAAAAMHhAAAAAAAAQeUAAAAAAAHB8QAAAAAAAwGxAAAAAAADskUAAAAAAAOB7QAAAAAAAgHtAAAAAAADghkAAAAAAAMBaQAAAAAAA8HpAAAAAAAAwikAAAAAAALiNQAAAAAAApJ1AAAAAAADYj0AAAAAAAMCAQAAAAAAA4GtAAAAAAAAYi0AAAAAAADiEQAAAAAAAAIlAAAAAAADgkkAAAAAAADSQQAAAAAAASJtAAAAAAACgjUAAAAAAACicQAAAAAAA8HlAAAAAAAB4iEAAAAAAANCDQAAAAAAAuItAAAAAAACwikAAAAAAAJagQAAAAAAAqIxAAAAAAAAgb0AAAAAAAGCJQAAAAAAAmIpAAAAAAABQnkAAAAAAAEyTQAAAAAAAYHxAAAAAAAATtUAAAAAAABB8QAAAAAAASbJAAAAAAACoiUAAAAAAAOCGQAAAAAAAcHpAAAAAAACYg0AAAAAAANatQAAAAAAA8IdAAAAAAABgkkAAAAAAAAiEQAAAAAAADKJAAAAAAAAgakAAAAAAAIiEQAAAAAAAYJJAAAAAAABwikAAAAAAAACPQAAAAAAAHJFAAAAAAACAYkAAAAAAAFSSQAAAAAAAx7JAAAAAAADgbUAAAAAAAGCGQAAAAAAAcJlAAAAAAABUmEAAAAAAAGBoQAAAAAAAxqlAAAAAAAAAn0AAAAAAAFiGQAAAAAAAgFxAAAAAAACAcEAAAAAAABCpQAAAAAAAyIFAAAAAAAB4o0AAAAAAAGCDQAAAAAAA8JBAAAAAAABElUAAAAAAACBqQAAAAAAA4HZAAAAAAACQgEAAAAAAAFiUQAAAAAAAgIpAAAAAAABok0AAAAAAAIB1QAAAAAAAEI1AAAAAAABgdkAAAAAAABiyQAAAAAAAyIlAAAAAAADOpkAAAAAAAEBtQAAAAAAA\u002fJBAAAAAAADQhEAAAAAAAMBnQAAAAAAAAIZAAAAAAABgc0AAAAAAABCCQAAAAAAAEHlAAAAAAABCuUAAAAAAACCIQAAAAAAASI1AAAAAAADAgkAAAAAAAPCSQAAAAAAA4INAAAAAAAAYjEAAAAAAAFydQAAAAAAAQIRAAAAAAAA8nUAAAAAAAPCDQAAAAAAAWJJAAAAAAABwjEAAAAAAACySQAAAAAAAwHtAAAAAAADApEAAAAAAAGB3QAAAAAAAnqJAAAAAAAAgjUAAAAAAAGCQQAAAAAAAGbVAAAAAAABUl0AAAAAAAJCGQAAAAAAAlJxAAAAAAABsk0AAAAAAABiDQAAAAAAANJ1AAAAAAABgaUAAAAAAAIyaQAAAAAAAQH1AAAAAAACgbkAAAAAAAJB+QAAAAAAAaIlAAAAAAAAAlEAAAAAAANiBQAAAAAAANJJAAAAAAABEkkAAAAAAAKCKQAAAAAAAMHFAAAAAAADIgEAAAAAAAOiBQAAAAAAAMHxAAAAAAADgfkAAAAAAAABmQAAAAAAAyItAAAAAAACAjEAAAAAAAECVQAAAAAAADKZAAAAAAADwh0AAAAAAACyVQAAAAAAAaIZAAAAAAAAUokAAAAAAAHCRQAAAAAAAIqlAAAAAAABwckAAAAAAAKiMQAAAAAAAwG1AAAAAAAAAiEAAAAAAAEBlQAAAAAAAiINAAAAAAABEkEAAAAAAAOiGQAAAAAAA0JpAAAAAAABgj0AAAAAAAEu4QAAAAAAAgHFAAAAAAAB4kUAAAAAAANCSQAAAAAAAtJBAAAAAAAD0mkAAAAAAAAScQAAAAAAAIH9AAAAAAABSoUAAAAAAAOSSQAAAAAAA6I9AAAAAAABOoUAAAAAAANigQAAAAAAAAH9AAAAAAACQcEAAAAAAAGB3QAAAAAAAoH9AAAAAAABsmUAAAAAAACqhQAAAAAAAuIVAAAAAAAAIkEAAAAAAAAqoQAAAAAAAeIxAAAAAAAA8nEAAAAAAABiJQAAAAAAAyLVAAAAAAADwkUAAAAAAAPBzQAAAAAAAMINAAAAAAABUk0AAAAAAAOCCQAAAAAAAsJZAAAAAAAAgl0AAAAAAACB6QAAAAAAA4JZAAAAAAAC0n0AAAAAAAEBqQAAAAAAAeqtAAAAAAAAEkEAAAAAAAKBlQAAAAAAAaJxAAAAAAACwhEAAAAAAAIyTQAAAAAAAkIdAAAAAAAAQjUAAAAAAAHB7QAAAAAAATJBAAAAAAADAi0AAAAAAAEiBQAAAAAAAoGJAAAAAAABknUAAAAAAALBwQAAAAAAAoGRAAAAAAABgg0AAAAAAAPB2QAAAAAAAwJBAAAAAAACohUAAAAAAAAyUQAAAAAAAjJJAAAAAAAB4hkAAAAAAADCKQAAAAAAAwGpAAAAAAAAmoEAAAAAAAKCNQAAAAAAAGJpAAAAAAAA4k0AAAAAAAABAQAAAAAAAWIhAAAAAAAD8mUAAAAAAAAB+QAAAAAAABJxAAAAAAAAIlkAAAAAAACilQAAAAAAAKrNAAAAAAACEnkAAAAAAAAiMQAAAAAAAiIxAAAAAAACom0AAAAAAANB\u002fQAAAAAAAzKBAAAAAAAAwckAAAAAAAEKjQAAAAAAAQGJAAAAAAADKrEAAAAAAAMB9QAAAAAAAqIlAAAAAAADQeUAAAAAAAOiKQAAAAAAAGJRAAAAAAADAgEAAAAAAAECLQAAAAAAAoHpAAAAAAACok0AAAAAAAAiHQAAAAAAAkHBAAAAAAABAcEAAAAAAALCYQAAAAAAAIGZAAAAAAACIhEAAAAAAAICDQAAAAAAAYG5AAAAAAAAQeEAAAAAAAACIQAAAAAAAlJ9AAAAAAABghUAAAAAAADB6QAAAAAAAgElAAAAAAACgikAAAAAAANCcQAAAAAAAOIBAAAAAAAAsk0AAAAAAACSgQAAAAAAAwIRAAAAAAABQcUAAAAAAAIBwQAAAAAAAMJpAAAAAAADgmkAAAAAAAICDQAAAAAAAuIlAAAAAAACgiUAAAAAAAEihQAAAAAAAfJFAAAAAAAD4jEAAAAAAAAKhQAAAAAAAQHtAAAAAAABsmUAAAAAAAEiiQAAAAAAA+I9AAAAAAACEnUAAAAAAAOiPQAAAAAAAjJlAAAAAAABQe0AAAAAAAAiwQAAAAAAApJBAAAAAAABwg0AAAAAAAPiUQAAAAAAAEIhAAAAAAABAdEAAAAAAABiIQAAAAAAAYHdAAAAAAAAcnkAAAAAAAGCRQAAAAAAA3JtAAAAAAACQkUAAAAAAAABiQAAAAAAAuI5AAAAAAADAbEAAAAAAAOBvQAAAAAAAYKZAAAAAAACgbEAAAAAAAPCOQAAAAAAAuIVAAAAAAAAzsUAAAAAAAJiFQAAAAAAAMI1AAAAAAACgl0AAAAAAAABsQAAAAAAAOJVAAAAAAADQhEAAAAAAAPWxQAAAAAAA5J5AAAAAAACggkAAAAAAAFiAQAAAAAAAMHJAAAAAAAAco0AAAAAAAEB1QAAAAAAACIRAAAAAAAC0lkAAAAAAAABnQAAAAAAAIG5AAAAAAABLsUAAAAAAABiBQAAAAAAAvJdAAAAAAAAwlUAAAAAAAKBrQAAAAAAASqFAAAAAAACGo0AAAAAAADB3QAAAAAAAwFxAAAAAAABoiUAAAAAAAABbQAAAAAAAcHlAAAAAAAAAikAAAAAAAKiHQAAAAAAAZJBAAAAAAAAgbkAAAAAAANyVQAAAAAAAAHtAAAAAAICNwEAAAAAAAHqkQAAAAAAAeqZAAAAAAAAQc0AAAAAAADyQQAAAAAAA0H1AAAAAAABIg0AAAAAAAJiRQAAAAAAA2ItAAAAAAACwi0AAAAAAAIycQAAAAAAASrdAAAAAAACWqUAAAAAAAPCSQAAAAAAA+IVAAAAAAABohEAAAAAAAIB9QAAAAAAAsIBAAAAAAAAAcEAAAAAAAJByQAAAAAAAIHRAAAAAAABQg0AAAAAAAFB7QAAAAAAA\u002fJNAAAAAAADQgEAAAAAAAPCDQAAAAAAAjKBAAAAAAABgmUAAAAAAAABeQAAAAAAAsJVAAAAAAAAojUAAAAAAAHyVQAAAAAAAfJBAAAAAAADGokAAAAAAAOCeQAAAAAAAeIhAAAAAAAC0m0AAAAAAALB5QAAAAAAAAFtAAAAAAACIpkAAAAAAAPCPQAAAAAAAjqFAAAAAAAAsn0AAAAAAAGByQAAAAAAA8H9AAAAAAACIg0AAAAAAAAiaQAAAAAAADJhAAAAAAADQdkAAAAAAAMB3QAAAAAAAEIlAAAAAAADYkUAAAAAAAIB\u002fQAAAAAAA4JtAAAAAAAAMp0AAAAAAAPiZQAAAAAAAAIBAAAAAAAAapEAAAAAAAICYQAAAAAAAEIpAAAAAAAD4jEAAAAAAAHKuQAAAAAAAMH1AAAAAAACYmUAAAAAAAHiaQAAAAAAACIFAAAAAAACwdEAAAAAAAIB5QAAAAAAAQIBAAAAAAAAgc0AAAAAAACiFQAAAAAAASIdAAAAAAABAjEAAAAAAAJidQAAAAAAAoIFAAAAAAADgikAAAAAAAPBxQAAAAAAAiK5AAAAAAACeq0AAAAAAAPiPQAAAAAAAAH5AAAAAAADIiUAAAAAAAFCAQAAAAAAAwIdAAAAAAABUnEAAAAAAANiSQAAAAAAARJFAAAAAAACWoEAAAAAAAFCTQAAAAAAAeI1AAAAAAACokUAAAAAAAOiSQAAAAAAAxJNAAAAAAABAYkAAAAAAAPB5QAAAAAAAsrdAAAAAAACwlEAAAAAAAJyZQAAAAAAA6IlAAAAAAACAnkAAAAAAAPB8QAAAAAAAKKpAAAAAAAAIiUAAAAAAAHiuQAAAAAAAsHBAAAAAAABQhkAAAAAAAJagQAAAAAAA0HxAAAAAAACQkkAAAAAAADiZQAAAAAAAAHpAAAAAAAC8lkAAAAAAAGybQAAAAAAAyJ1AAAAAAABIhkAAAAAAABCHQAAAAAAA8HJAAAAAAADwd0AAAAAAACB4QAAAAAAAKJ9AAAAAAAAKuEAAAAAAABiYQAAAAAAAsHtAAAAAAABghEAAAAAAAABxQAAAAAAAxJJAAAAAAABQfkAAAAAAAGiOQAAAAAAAIHZAAAAAAAAskUAAAAAAADCCQAAAAAAA3JBAAAAAAAAYl0AAAAAAAHBzQAAAAAAAYGpAAAAAAAAwhkAAAAAAAHByQAAAAAAAqIVAAAAAAABIiEAAAAAAALyRQAAAAAAAZJFAAAAAAADQeUAAAAAAAKBlQAAAAAAAAIdAAAAAAAC4iEAAAAAAAFCNQAAAAAAAMJNAAAAAAAAgfUAAAAAAAGqkQAAAAAAAgGNAAAAAAADAhkAAAAAAADB0QAAAAAAApJVAAAAAAACgdkAAAAAAAAB7QAAAAAAApJ9AAAAAAADskEAAAAAAAKCGQAAAAAAA3JFAAAAAAACEnEAAAAAAACB5QAAAAAAAwGZAAAAAAACghkAAAAAAACBzQAAAAAAAMJ9AAAAAAACapEAAAAAAAJBzQAAAAAAAQGVAAAAAAABAeEAAAAAAAIB3QAAAAAAAAHNAAAAAAAB6r0AAAAAAAFCKQAAAAAAAwJ9AAAAAAADklEAAAAAAAMSRQAAAAAAAgJBAAAAAAACcpkAAAAAAAICGQAAAAAAAMHBAAAAAAAC8kEAAAAAAADSaQAAAAAAAIG9AAAAAAAAojkAAAAAAAICMQAAAAAAA+JxAAAAAAABQdUAAAAAAANBzQAAAAAAA\u002f8pAAAAAAADQjUAAAAAAAECNQAAAAAAACJRAAAAAAABomUAAAAAAAMGxQAAAAAAApJtAAAAAAADAgEAAAAAAABCOQAAAAAAAQH5AAAAAAACQdUAAAAAAALBxQAAAAAAAIqBAAAAAAACwe0AAAAAAAECSQAAAAAAAoINAAAAAAABQcUAAAAAAAOm6QAAAAAAACqRAAAAAAAAAdEAAAAAAAMCcQAAAAAAAsH1AAAAAAADAf0AAAAAAAEBqQAAAAAAAVJJAAAAAAABQfkAAAAAAAPB2QAAAAAAA4G1AAAAAAADgp0AAAAAAAGyuQAAAAAAAeIxAAAAAAAAAgkAAAAAAALB7QAAAAAAAIH1AAAAAAAAYj0AAAAAAAGyWQAAAAAAAYI5AAAAAAAC4jEAAAAAAAABwQAAAAAAAbJlAAAAAAAAAb0AAAAAAAABWQAAAAAAAYIFAAAAAAABomkAAAAAAAOB1QAAAAAAA1JZAAAAAAABgZUAAAAAAAKB9QAAAAAAA4G1AAAAAAACQd0AAAAAAACiCQAAAAAAAeItAAAAAAABYjEAAAAAAADiFQAAAAAAA2I9AAAAAAADQdkAAAAAAAF6pQAAAAAAAgJtAAAAAAAAAlEAAAAAAACKrQAAAAAAA+qZAAAAAAABglUAAAAAAAMCfQAAAAAAAGJdAAAAAAAAweUAAAAAAAOSZQAAAAAAA+JVAAAAAAABQjUAAAAAAABiCQAAAAAAAAGVAAAAAAADGq0AAAAAAAOiRQAAAAAAAcHBAAAAAAADYiEAAAAAAABB6QAAAAAAAhKlAAAAAAAAipUAAAAAAALSgQAAAAAAAnJFAAAAAAABgdEAAAAAAAAB9QAAAAAAAqK5AAAAAAAD6rUAAAAAAAG6yQAAAAAAASJVAAAAAAABwrkAAAAAAAACMQAAAAAAACJFAAAAAAABwj0AAAAAAANBzQAAAAAAAEIZAAAAAAACYj0AAAAAAAPCEQAAAAAAA0J5AAAAAAABgbEAAAAAAAPySQAAAAAAAsIdAAAAAAADAbEAAAAAAAOCIQAAAAAAAgI9AAAAAAABwlEAAAAAAAABsQAAAAAAAsK1AAAAAAABokUAAAAAAAEB2QAAAAAAAEHJAAAAAAAA4mEAAAAAAABCOQAAAAAAAiI9AAAAAAADQhkAAAAAAAHB5QAAAAAAA8IVAAAAAAAA4iEAAAAAAAFCGQAAAAAAAwIFAAAAAAAAQfkAAAAAAABCUQAAAAAAA8JJAAAAAAAC0nUAAAAAAANytQAAAAAAAdJhAAAAAAAAQe0AAAAAAABSTQAAAAAAAsH1AAAAAAAAwokAAAAAAACakQAAAAAAAVJBAAAAAAACokEAAAAAAAHB7QAAAAAAAEHhAAAAAAABgfEAAAAAAAIBqQAAAAAAAgqFAAAAAAAAQcUAAAAAAAJyXQAAAAAAAUIdAAAAAAAA4q0AAAAAAALCBQAAAAAAA4IZAAAAAAACAxEAAAAAAAGamQAAAAAAAoGdAAAAAAAAslUAAAAAAACCIQAAAAAAAqIpAAAAAAACohEAAAAAAAESoQAAAAAAAzqFAAAAAAACIj0AAAAAAAGSUQAAAAAAAcHxAAAAAAAAAYEAAAAAAAGB\u002fQAAAAAAA+JJAAAAAAABQe0AAAAAAAOimQAAAAAAAWIVAAAAAAABEmkAAAAAAAMiUQAAAAAAAhLJAAAAAAAB0lUAAAAAAANiuQAAAAAAAIHpAAAAAAABQc0AAAAAAADB9QAAAAAAA0IFAAAAAAADAa0AAAAAAAPiNQAAAAAAAbrFAAAAAAAAImUAAAAAAAJiAQAAAAAAA4H5AAAAAAADgakAAAAAAAIBjQAAAAAAAAIJAAAAAAACIgEAAAAAAAAiLQAAAAAAAHJ9AAAAAAADAckAAAAAAAAiPQAAAAAAAyIRAAAAAAACgnEAAAAAAAJyqQAAAAAAAgKRAAAAAAAAEpUAAAAAAAPCIQAAAAAAAWJRAAAAAAADAeUAAAAAAAJiBQAAAAAAAEIBAAAAAAABwgEAAAAAAAKyRQAAAAAAAYHVAAAAAAADerkAAAAAAALKgQAAAAAAAyJtAAAAAAACMm0AAAAAAAKiIQAAAAAAACIFAAAAAAABYlUAAAAAAAACeQAAAAAAAMH9AAAAAAADct0AAAAAAAMCFQAAAAAAAkIdAAAAAAABQnEAAAAAAAFBxQAAAAAAAKqFAAAAAAADsnUAAAAAAAOCEQAAAAAAAjqdAAAAAAAAQhUAAAAAAAOquQAAAAAAA4G9AAAAAAACQe0AAAAAAAHB8QAAAAAAAgH9AAAAAAADghkAAAAAAAIBJQAAAAAAAIHZAAAAAAAA0mEAAAAAAAOCJQAAAAAAAqJpAAAAAAACga0AAAAAAAPiKQAAAAAAA+ItAAAAAAABgYEAAAAAAAKCMQAAAAAAA1JVAAAAAAACwj0AAAAAAAIBGQAAAAAAAarBAAAAAAAAohkAAAAAAABSQQAAAAAAAeJRAAAAAAAC8nEAAAAAAAAiDQAAAAAAAGIlAAAAAAADgc0AAAAAAANiKQAAAAAAAoIFAAAAAAABAlkAAAAAAAIuxQAAAAAAAkLJAAAAAAAAQgkAAAAAAAP6zQAAAAAAAAIpAAAAAAADgoUAAAAAAANCcQAAAAAAAIGhAAAAAAADwkEAAAAAAAICeQAAAAAAAcHBAAAAAAADAV0AAAAAAAIiDQAAAAAAAqqJAAAAAAABQhEAAAAAAAAByQAAAAAAAIGZAAAAAAACgkEAAAAAAAJCjQAAAAAAAjbtAAAAAAAAIkkAAAAAAAPB+QAAAAAAAxJNAAAAAAAAUkkAAAAAAAAyRQAAAAAAA6JlAAAAAAACAfEAAAAAAABiFQAAAAAAAOIJAAAAAAAA+o0AAAAAAAPigQAAAAAAAaIlAAAAAAADsoEAAAAAAAOiFQAAAAAAAwHZAAAAAAABknkAAAAAAAACFQAAAAAAA4HRAAAAAAABgpkAAAAAAAJB4QAAAAAAAXKJAAAAAAAAGokAAAAAAABCUQAAAAAAAhbZAAAAAAABYp0AAAAAAAHCRQAAAAAAA9JVAAAAAAADwcUAAAAAAADSRQAAAAAAAMHhAAAAAAACQiEAAAAAAACB7QAAAAAAAkIBAAAAAAADAcUAAAAAAAEiZQAAAAAAAMItAAAAAAAAYh0AAAAAAACCQQAAAAAAAAIBAAAAAAABggkAAAAAAABCAQAAAAAAAOqFAAAAAAACAdUAAAAAAAPiVQAAAAAAAcIRAAAAAAAAYkUAAAAAAAHB7QAAAAAAAMHJAAAAAAABElEAAAAAAAGCUQAAAAAAAIHlAAAAAAAAIj0AAAAAAAOCKQAAAAAAAGI9AAAAAAADMpUAAAAAAAG6zQAAAAAAAMIRAAAAAAAAwiEAAAAAAAMKlQAAAAAAAwHFAAAAAAAAIpEAAAAAAgGHBQAAAAAAA0IRAAAAAAAAAXkAAAAAAAHSSQAAAAAAAIGFAAAAAAABYh0AAAAAAAEB5QAAAAAAA8HFAAAAAAADGokAAAAAAABiEQAAAAAAAhKJAAAAAAABojEAAAAAAACCcQAAAAAAASqNAAAAAAABok0AAAAAAACSbQAAAAAAADJ5AAAAAAAAAaEAAAAAAAABZQAAAAAAAMH9AAAAAAADwhkAAAAAAAAqlQAAAAAAAcH9AAAAAAAC4g0AAAAAAAHCHQAAAAAAAMHdAAAAAAAAQl0AAAAAAAAiOQAAAAAAAAI5AAAAAAADsqkAAAAAAACCDQAAAAAAA0HZAAAAAAABIg0AAAAAAADyhQAAAAAAAnqFAAAAAAADwdEAAAAAAAOatQAAAAAAAYHtAAAAAAABIikAAAAAAAOiCQAAAAAAAiI5AAAAAAABAg0AAAAAAAACnQAAAAAAAOJhAAAAAAABckEAAAAAAAKCbQAAAAAAAgHlAAAAAAACAfUAAAAAAAMBlQAAAAAAAqIhAAAAAAADgdUAAAAAAAJSWQAAAAAAAvJNAAAAAAABojkAAAAAAAECJQAAAAAAAYHBAAAAAAACYmUAAAAAAAFSfQAAAAAAA4HVAAAAAAABAZUAAAAAAAEiZQAAAAAAAOIhAAAAAAABUkEAAAAAAAESRQAAAAAAAYqBAAAAAAACgikAAAAAAALiWQAAAAAAAwqZAAAAAAAAYkEAAAAAAAGiHQAAAAAAAQGRAAAAAAACAfEAAAAAAAE6pQAAAAAAAzJVAAAAAAABwk0AAAAAAAICKQAAAAAAAuItAAAAAAAAMn0AAAAAAAEB7QAAAAAAAcHhAAAAAAADggEAAAAAAADSXQAAAAAAAOJtAAAAAAADwnUAAAAAAACBgQAAAAAAA4GVAAAAAAAAQj0AAAAAAAJiGQAAAAAAAGqhAAAAAAAAMkEAAAAAAAJCLQAAAAAAAAFtAAAAAAADwfEAAAAAAAFSTQAAAAAAAwFpAAAAAAABAkEAAAAAAAICbQAAAAAAAgHxAAAAAAABEmEAAAAAAABCAQAAAAAAAUHlAAAAAAAD4nkAAAAAAALiKQAAAAAAAiIFAAAAAAAByo0AAAAAAAEiAQAAAAAAASJNAAAAAAABCq0AAAAAAABCAQAAAAAAAWK9AAAAAAAD4lUAAAAAAAAatQAAAAAAAMIZAAAAAAABQcEAAAAAAAOBvQAAAAAAAwGVAAAAAAAB8mEAAAAAAAFB4QAAAAAAAEIJAAAAAAAAQl0AAAAAAAJCLQAAAAAAASJxAAAAAAACAcEAAAAAAAGB3QAAAAAAAFJBAAAAAAACAiUAAAAAAAESbQAAAAAAAuIVAAAAAAACwdEAAAAAAACiXQAAAAAAAQIVAAAAAAAAwlkAAAAAAACCXQAAAAAAAcHJAAAAAAAAgbUAAAAAAAJCEQAAAAAAAJJRAAAAAAAAAaUAAAAAAABB1QAAAAAAAaJNAAAAAAACQkEAAAAAAAMG0QAAAAAAAMHdAAAAAAADwi0AAAAAAACicQAAAAAAASJJAAAAAAABsmkAAAAAAAGiQQAAAAAAASJNAAAAAAADAe0AAAAAAAFCQQAAAAAAAGIJAAAAAAABSqEAAAAAAAMB3QAAAAAAAeLFAAAAAAADgc0AAAAAAAFiZQAAAAAAAgJRAAAAAAAAgbkAAAAAAAJiGQAAAAAAAYItAAAAAAAA4gEAAAAAAAMSdQAAAAAAA8HNAAAAAAAAgeEAAAAAAALCHQAAAAAAAUI5AAAAAAACogUAAAAAAACiBQAAAAAAAcHBAAAAAAADslEAAAAAAANiDQAAAAAAAsHBAAAAAAABMmEAAAAAAAHifQAAAAAAAHJRAAAAAAABklEAAAAAAABB6QAAAAAAA0KhAAAAAAAC4g0AAAAAAAMCNQAAAAAAAvJhAAAAAAAD0lkAAAAAAABiBQAAAAAAAcIxAAAAAAAAwg0AAAAAAANyaQAAAAAAAcIhAAAAAAABWpEAAAAAAAFCwQAAAAAAA8HVAAAAAAAAAhEAAAAAAAOCiQAAAAAAAAHpAAAAAAAD6sUAAAAAAAKCgQAAAAAAAkIJAAAAAAACwjUAAAAAAAEiNQAAAAAAAKKBAAAAAAAC4mEAAAAAAAFCpQAAAAAAA2IJAAAAAAADAbEAAAAAAAECPQAAAAAAAqIFAAAAAAACgZ0AAAAAAALB2QAAAAAAAvJVAAAAAAABkkEAAAAAAADB1QAAAAAAAYHVAAAAAAABojkAAAAAAAACCQAAAAAAAfKdAAAAAAACIqEAAAAAAAOCmQAAAAAAAGIdAAAAAAAC4gEAAAAAAAEyoQAAAAAAAeINAAAAAAABQfkAAAAAAALyYQAAAAAAAQJlAAAAAAAAgfEAAAAAAAOySQAAAAAAAUI5AAAAAAAAQdUAAAAAAAMB2QAAAAAAAIHpAAAAAAAB8kEAAAAAAACBoQAAAAAAAeItAAAAAAADAj0AAAAAAAIShQAAAAAAAmIhAAAAAAAAonkAAAAAAAKKhQAAAAAAALL9AAAAAAABQgkAAAAAAAOiXQAAAAAAAlJFAAAAAAAAAhEAAAAAAAPCeQAAAAAAArJ1AAAAAAAA4iEAAAAAAAIiYQAAAAAAAgHtAAAAAAACgg0AAAAAAAKBpQAAAAAAAkHNAAAAAAAAgi0AAAAAAADCOQAAAAAAAdJNAAAAAAAAskUAAAAAAABKhQAAAAAAAoJFAAAAAAACweEAAAAAAAKCDQAAAAAAA6IBAAAAAAADUpEAAAAAAADSVQAAAAAAACIhAAAAAAADQikAAAAAAADyUQAAAAAAA8HRAAAAAAADQgkAAAAAAAHisQAAAAAAAAH9AAAAAAAAAg0AAAAAAAMCSQAAAAAAAy71AAAAAAADojUAAAAAAANSSQAAAAAAAGItAAAAAAABgY0AAAAAAACCKQAAAAAAACItAAAAAAADAdUAAAAAAABByQAAAAAAA2IZAAAAAAABgZEAAAAAAAGCKQAAAAAAAgGxAAAAAAACwk0AAAAAAAAymQAAAAAAAmJlAAAAAAACapUAAAAAAAKCKQAAAAAAAuKBAAAAAAAB8oUAAAAAAADCLQAAAAAAAQrVAAAAAAADAbkAAAAAAAKCNQAAAAAAAXJpAAAAAAAD6pUAAAAAAAACNQAAAAAAASItAAAAAAAAEkUAAAAAAABCHQAAAAAAAoHxAAAAAAADEl0AAAAAAALiPQAAAAAAAoJlAAAAAAABokUAAAAAAACB9QAAAAAAAUINAAAAAAADIkEAAAAAAAIB5QAAAAAAAQI9AAAAAAAC0l0AAAAAAABCeQAAAAAAAsINAAAAAAACwf0AAAAAAAECOQAAAAAAAKJFAAAAAAABuokAAAAAAALCJQAAAAAAAkJBAAAAAAADgl0AAAAAAAAB7QAAAAAAAXqBAAAAAAACwlkAAAAAAABB1QAAAAAAAjJVAAAAAAAAwmkAAAAAAACBzQAAAAAAAXJdAAAAAAAAgiUAAAAAAAGSSQAAAAAAA1JhAAAAAAAAckkAAAAAAADixQAAAAAAAQG5AAAAAAADAg0AAAAAAANiXQAAAAAAAeIJAAAAAAABAfkAAAAAAAIBiQAAAAAAAdJFAAAAAAACSoUAAAAAAAICeQAAAAAAA1KdAAAAAAAC4hUAAAAAAADB7QAAAAAAASK1AAAAAAAAAZ0AAAAAAANCEQAAAAAAA2JBAAAAAAAAYlUAAAAAAAIyXQAAAAAAA1bFAAAAAAADQj0AAAAAAAPicQAAAAAAAiJRAAAAAAACwdUAAAAAAAKB9QAAAAAAAjJRAAAAAAAAYgkAAAAAAAKK3QAAAAAAA8HhAAAAAAABQdkAAAAAAAJKjQAAAAAAAxJNAAAAAAADIl0AAAAAAAOiJQAAAAAAAcHdAAAAAAADAekAAAAAAAGSXQAAAAAAAyIBAAAAAAAA8o0AAAAAAAHySQAAAAAAA8HFAAAAAAADMkEAAAAAAAFKrQAAAAAAAEIVAAAAAAAD+pkAAAAAAADyZQAAAAAAAVJJAAAAAAABwc0AAAAAAABB0QAAAAAAA8HtAAAAAAAAWskAAAAAAAPiPQAAAAAAAeJtAAAAAAAAwhUAAAAAAAIijQAAAAAAAWJpAAAAAAADoh0AAAAAAAKmwQAAAAAAAaJBAAAAAAADwfEAAAAAAAPCHQAAAAAAAoJtAAAAAAADQd0AAAAAAAFiEQAAAAAAAkHVAAAAAAAAGpEAAAAAAANCLQAAAAAAAyIpAAAAAAAA+oUAAAAAAAOSdQAAAAAAAgIZAAAAAAADgd0AAAAAAADB5QAAAAAAAUIJAAAAAAAA4gUAAAAAAABSdQAAAAAAAIHJAAAAAAADYh0AAAAAAAKysQAAAAAAAoGlAAAAAAADwd0AAAAAAACCPQAAAAAAAMqFAAAAAAIABy0AAAAAAABiHQAAAAAAA0HlAAAAAAADog0AAAAAAAOySQAAAAAAAWINAAAAAAADMkEAAAAAAADibQAAAAAAAGKpAAAAAAACAXUAAAAAAAGB2QAAAAAAACJFAAAAAAAAQiEAAAAAAADiFQAAAAAAA3JZAAAAAAAAokEAAAAAAAKiGQAAAAAAAUHNAAAAAAAB4l0AAAAAAAICKQAAAAAAAsIdAAAAAAAAIhUAAAAAAACiYQAAAAAAAEHRAAAAAAADIkkAAAAAAAACFQAAAAAAASqtAAAAAAADgmEAAAAAAADSTQAAAAAAASIZAAAAAAAAIkkAAAAAAAEB+QAAAAAAAIINAAAAAAACQd0AAAAAAAEiUQAAAAAAAAH5AAAAAAADgikAAAAAAAGCMQAAAAAAAYIBAAAAAAAB4gEAAAAAAAJyeQAAAAAAAUJtAAAAAAADEqEAAAAAAAE3CQAAAAAAA0HZAAAAAAABAfUAAAAAAAJaoQAAAAAAAWIJAAAAAAACAbUAAAAAAAOSWQAAAAAAAQIRAAAAAAAAAXUAAAAAAAEiAQAAAAAAAIGRAAAAAAADojEAAAAAAAMiHQAAAAAAAGJBAAAAAAACCrkAAAAAAACCKQAAAAAAA8H9AAAAAAAAYoEAAAAAAAGyeQAAAAAAAtbFAAAAAAACcl0AAAAAAAPCYQAAAAAAA0qxAAAAAAAAhskAAAAAAADiDQAAAAAAAeIFAAAAAAAAojEAAAAAAAOagQAAAAAAAAGNAAAAAAADUpEAAAAAAAH6lQAAAAAAAAIxAAAAAAACOsEAAAAAAAPCVQAAAAAAAmJFAAAAAAACol0AAAAAAAOCJQAAAAAAAEHRAAAAAAACIh0AAAAAAAOinQAAAAAAA\u002fLJAAAAAAABHtEAAAAAAAPBwQAAAAAAAAIVAAAAAAAAAaEAAAAAAADSaQAAAAAAAr7hAAAAAAAA4lkAAAAAAAOiAQAAAAAAAuI5AAAAAAACGo0AAAAAAAKiDQAAAAAAAkIVAAAAAAACwnUAAAAAAAPSgQAAAAAAAIHVAAAAAAADgiEAAAAAAAOaqQAAAAAAA0IxAAAAAAAAYjEAAAAAAAHB0QAAAAAAAcHRAAAAAAABAiUAAAAAAACyRQAAAAAAA1J9AAAAAAADAgEAAAAAAAMCBQAAAAAAAAJpAAAAAAACwh0AAAAAAAGBvQAAAAAAAxJVAAAAAAAAktkAAAAAAABySQAAAAAAAcHJAAAAAAABQc0AAAAAAADiGQAAAAAAAEJNAAAAAAAAQckAAAAAAAFiPQAAAAAAATKZAAAAAAAA4lEAAAAAAAMCEQAAAAAAA4GFAAAAAAAC4ikAAAAAAAMCAQAAAAAAAYGZAAAAAAABwcEAAAAAAAASWQAAAAAAAoIZAAAAAAADIikAAAAAAAM6nQAAAAAAArKFAAAAAAADgh0AAAAAAAMBcQAAAAAAAgINAAAAAAABnsUAAAAAAAKBuQAAAAAAACKJAAAAAAACAYUAAAAAAAECAQAAAAAAAoIRAAAAAAACEkkAAAAAAAEyXQAAAAAAA4qBAAAAAAACgi0AAAAAAACSRQAAAAAAAAJhAAAAAAABwckAAAAAAAEBTQAAAAAAAjK9AAAAAAACQckAAAAAAAIyyQAAAAAAA0IhAAAAAAADQokAAAAAAALiKQAAAAAAAuINAAAAAAADga0AAAAAAAKCPQAAAAAAAMH1AAAAAAAAwfkAAAAAAAJSbQAAAAAAAcHRAAAAAAABAd0AAAAAAAHB5QAAAAAAA4JBAAAAAAAAogEAAAAAAACBqQAAAAAAAjJxAAAAAAADKukAAAAAAADCeQAAAAAAA4KpAAAAAAACKq0AAAAAAANB8QAAAAAAAEHRAAAAAAACga0AAAAAAACiPQAAAAAAAMH5AAAAAAACOsEAAAAAAAHBxQAAAAAAAMIFAAAAAAADkn0AAAAAAALCPQAAAAAAAFKBAAAAAAAAYj0AAAAAAABCHQAAAAAAACJBAAAAAAAD8lkAAAAAAAOiiQAAAAAAAQJFAAAAAAAAs0UAAAAAAAFBxQAAAAAAAKJtAAAAAAADgsEAAAAAAADiPQAAAAAAA0JJAAAAAAAAAmkAAAAAAAGB0QAAAAAAAcHtAAAAAAACEnEAAAAAAAKCGQAAAAAAA+IBAAAAAAAB4tUAAAAAAAJCBQAAAAAAAmqlAAAAAAADga0AAAAAAAKiQQAAAAAAAYKFAAAAAAABQjUAAAAAAAPCJQAAAAAAA8H9AAAAAAAAgeUAAAAAAANyhQAAAAAAAXJhAAAAAAACwdkAAAAAAAIB6QAAAAAAAsJJAAAAAAADTsUAAAAAAALiXQAAAAAAAoqJAAAAAAAAIrEAAAAAAAFiVQAAAAAAAqIRAAAAAAADQf0AAAAAAABiIQAAAAAAA0qRAAAAAAACAikAAAAAAAIByQAAAAAAAhJ9AAAAAAAB8kkAAAAAAADCNQAAAAAAAYHJAAAAAAAAgcEAAAAAAACCDQAAAAAAAMINAAAAAAACAXkAAAAAAAMCFQAAAAAAAeIpAAAAAAADwf0AAAAAAALCwQAAAAAAAQH9AAAAAAABAbkAAAAAAAHCLQAAAAAAAIHpAAAAAAADwfUAAAAAAAM+zQAAAAAAA1KFAAAAAAABQqEAAAAAAAByTQAAAAAAAO7BAAAAAAACokEAAAAAAALiGQAAAAAAAtrpAAAAAAACQmUAAAAAAAFBxQAAAAAAAIJFAAAAAAADkmUAAAAAAAGCKQAAAAAAAIIBAAAAAAAD4lUAAAAAAAAyXQAAAAAAAcHpAAAAAAADWo0AAAAAAAEiLQAAAAAAAYHBAAAAAAABMo0AAAAAAABiLQAAAAAAAcHFAAAAAAABwgEAAAAAAAGq6QAAAAAAA0HZAAAAAAADwf0AAAAAAABSYQAAAAAAAWJVAAAAAAADAVEAAAAAAAJB7QAAAAAAADq9AAAAAAAAQeEAAAAAAACiAQAAAAAAAuIpAAAAAAADMmkAAAAAAADCNQAAAAAAASJtAAAAAAACsqEAAAAAAADB3QAAAAAAAgGdAAAAAAACInEAAAAAAAEBYQAAAAAAATLBAAAAAAADAl0AAAAAAAOiaQAAAAAAAoH9AAAAAAADAhUAAAAAAADSbQAAAAAAAQJxAAAAAAABgdUAAAAAAAGB5QAAAAAAAIHtAAAAAAABEm0AAAAAAAIiHQAAAAAAA4ItAAAAAAADgc0AAAAAAAGSWQAAAAAAAYGVAAAAAAADgakAAAAAAAIWxQAAAAAAA8HBAAAAAAABojUAAAAAAAIB2QAAAAAAAAGxAAAAAAABwoUAAAAAAAAyRQAAAAAAAoHZAAAAAAABAf0AAAAAAABiBQAAAAAAAIGlAAAAAAACwfkAAAAAAAAiIQAAAAAAAoHlAAAAAAADQgkAAAAAAAOB\u002fQAAAAAAAqIRAAAAAAACwlkAAAAAAAFCEQAAAAAAAaIZAAAAAAAAyp0AAAAAAAOigQAAAAAAAaI9AAAAAAACIp0AAAAAAACSpQAAAAAAA4INAAAAAAADQlEAAAAAAAMiGQAAAAAAALJlAAAAAAAD4lkAAAAAAAOivQAAAAAAAkK1AAAAAAABAZEAAAAAAAMCpQAAAAAAAXbFAAAAAAADwekAAAAAAAIyoQAAAAAAAAHhAAAAAAACQf0AAAAAAAJSqQAAAAAAAwqRAAAAAAADYmUAAAAAAANB8QAAAAAAAAF9AAAAAAADgmEAAAAAAAESTQAAAAAAANJ1AAAAAAADsnkAAAAAAAIB+QAAAAAAA7JJAAAAAAADgdUAAAAAAALKpQAAAAAAAIHVAAAAAAAC0lUAAAAAAAHBwQAAAAAAAYHxAAAAAAADwj0AAAAAAABiZQAAAAAAAIGpAAAAAAADQjEAAAAAAAAyRQAAAAAAACKBAAAAAAAAKoUAAAAAAACBqQAAAAAAAsHJAAAAAAADsn0AAAAAAALB5QAAAAAAACq5AAAAAAACAXUAAAAAAANB5QAAAAAAA4HNAAAAAAAAwc0AAAAAAAF6tQAAAAAAAjLJAAAAAAAAAZ0AAAAAAAEBzQAAAAAAAiINAAAAAAABcnkAAAAAAAGCVQAAAAAAAcK1AAAAAAACEqEAAAAAAAJB1QAAAAAAAMINAAAAAAACIkUAAAAAAAFB6QAAAAAAAwK1AAAAAAADQcEAAAAAAAAiUQAAAAAAAmIFAAAAAAAAweUAAAAAAAP64QAAAAAAAwIVAAAAAAABsk0AAAAAAACCfQAAAAAAASI1AAAAAAADQekAAAAAAABiRQAAAAAAAOIJAAAAAAAAIlUAAAAAAACByQAAAAAAA+JpAAAAAAADgpUAAAAAAANB3QAAAAAAAvJFAAAAAAAA4h0AAAAAAANCDQAAAAAAAgFhAAAAAAABAZUAAAAAAAA6nQAAAAAAA8ItAAAAAAABQc0AAAAAAAJB5QAAAAAAAgHdAAAAAAACAcUAAAAAAAEChQAAAAAAAsIJAAAAAAADgqEAAAAAAAABbQAAAAAAAsIJAAAAAAABol0AAAAAAAGCUQAAAAAAAvJtAAAAAAAA2p0AAAAAAABqtQAAAAAAAwIdAAAAAAADIh0AAAAAAADKhQAAAAAAANJlAAAAAAADgh0AAAAAAAJB\u002fQAAAAAAAeI5AAAAAAADYjUAAAAAAAMquQAAAAAAAjJJAAAAAAAA4nUAAAAAAAGiLQAAAAAAA\u002fJxAAAAAAABQikAAAAAAADiKQAAAAAAAYHNAAAAAAACMlkAAAAAAAFiCQAAAAAAAgGVAAAAAAABYj0AAAAAAAJCVQAAAAAAA8HJAAAAAAACYh0AAAAAAAFiHQAAAAAAAMINAAAAAAADQfUAAAAAAAEiAQAAAAAAAvKhAAAAAAABwg0AAAAAAAFB9QAAAAAAAeKlAAAAAAACQd0AAAAAAAHCFQAAAAAAA\u002fJVAAAAAAABgi0AAAAAAAASTQAAAAAAA0INAAAAAAAAKp0AAAAAAAOiEQAAAAAAAuIFAAAAAAAAYikAAAAAAABiTQAAAAAAAwIRAAAAAAAAIh0AAAAAAALSVQAAAAAAAlqdAAAAAAACwjkAAAAAAADCGQAAAAAAAnJFAAAAAAAAAfUAAAAAAAJSiQAAAAAAAaIBAAAAAAAB4gkAAAAAAADCKQAAAAAAA+IlAAAAAAAC4gkAAAAAAAAqhQAAAAAAAjqdAAAAAAABgfUAAAAAAABSSQAAAAAAADJJAAAAAAACAgUAAAAAAAABeQAAAAAAAmIJAAAAAAAAQeUAAAAAAAICCQAAAAAAAmI5AAAAAAADQeEAAAAAAACyVQAAAAAAANqdAAAAAAAAmqkAAAAAAAJC5QAAAAAAAiIhAAAAAAACgbEAAAAAAADiVQAAAAAAABqJAAAAAAABQekAAAAAAAGScQAAAAAAAyIJAAAAAAAByoEAAAAAAAJB8QAAAAAAAYIhAAAAAAADAVUAAAAAAAPiEQAAAAAAAiJBAAAAAAAD4kUAAAAAAAGyiQAAAAAAAYHxAAAAAAADogEAAAAAAABykQAAAAAAAq7hAAAAAAACgZkAAAAAAAMB8QAAAAAAAjJtAAAAAAACgjkAAAAAAAAiHQAAAAAAAFJdAAAAAAABQeUAAAAAAANCDQAAAAAAAWIZAAAAAAACwfEAAAAAAAMimQAAAAAAAuJ5AAAAAAAAQhkAAAAAAAFBzQAAAAAAA+J1AAAAAAADYg0AAAAAAAFCTQAAAAAAAuIVAAAAAAABonUAAAAAAAJiEQAAAAAAA8HdAAAAAAADclkAAAAAAAKBlQAAAAAAAMIJAAAAAAACAYUAAAAAAAPiGQAAAAAAAoIlAAAAAAAB8kkAAAAAAAACNQAAAAAAAwHRAAAAAAACQe0AAAAAAAEBwQAAAAAAAAH1AAAAAAADQmUAAAAAAAIieQAAAAAAAwIJAAAAAAABYl0AAAAAAAGB\u002fQAAAAAAAWJhAAAAAAABYlUAAAAAAANB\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\u002fJVAAAAAAAC6o0AAAAAAAMB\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"},"xaxis":"x","yaxis":"y","type":"histogram"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#f2f5fa"},"error_y":{"color":"#f2f5fa"},"marker":{"line":{"color":"rgb(17,17,17)","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"baxis":{"endlinecolor":"#A2B1C6","gridcolor":"#506784","linecolor":"#506784","minorgridcolor":"#506784","startlinecolor":"#A2B1C6"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"line":{"color":"#283442"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"marker":{"line":{"color":"#283442"}},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#506784"},"line":{"color":"rgb(17,17,17)"}},"header":{"fill":{"color":"#2a3f5f"},"line":{"color":"rgb(17,17,17)"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#f2f5fa","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#f2f5fa"},"geo":{"bgcolor":"rgb(17,17,17)","lakecolor":"rgb(17,17,17)","landcolor":"rgb(17,17,17)","showlakes":true,"showland":true,"subunitcolor":"#506784"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"rgb(17,17,17)","plot_bgcolor":"rgb(17,17,17)","polar":{"angularaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","radialaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"yaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"},"zaxis":{"backgroundcolor":"rgb(17,17,17)","gridcolor":"#506784","gridwidth":2,"linecolor":"#506784","showbackground":true,"ticks":"","zerolinecolor":"#C8D4E3"}},"shapedefaults":{"line":{"color":"#f2f5fa"}},"sliderdefaults":{"bgcolor":"#C8D4E3","bordercolor":"rgb(17,17,17)","borderwidth":1,"tickwidth":0},"ternary":{"aaxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"baxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""},"bgcolor":"rgb(17,17,17)","caxis":{"gridcolor":"#506784","linecolor":"#506784","ticks":""}},"title":{"x":0.05},"updatemenudefaults":{"bgcolor":"#506784","borderwidth":0},"xaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#283442","linecolor":"#506784","ticks":"","title":{"standoff":15},"zerolinecolor":"#283442","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Transaction amount (KES)"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"count"}},"legend":{"tracegroupgap":0,"orientation":"h","y":-0.2},"title":{"text":"Transaction Amount Distribution","font":{"size":17}},"barmode":"relative","font":{"color":"#E5EEF8","family":"Arial"},"margin":{"l":35,"r":25,"t":55,"b":40},"paper_bgcolor":"#07111F","plot_bgcolor":"#101E31","height":380},                        {"responsive": true}                    )                };            </script>        </div>
+  <section class='panel'><h2>Monthly Cohort Retention</h2><p>Based on observed transaction activity.</p><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>cohort_month</th>
+      <th>0</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+      <th>4</th>
+      <th>5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-01</td>
+      <td>100.0</td>
+      <td>52.36</td>
+      <td>56.02</td>
+      <td>51.83</td>
+      <td>58.12</td>
+      <td>32.98</td>
+    </tr>
+    <tr>
+      <td>2026-02</td>
+      <td>100.0</td>
+      <td>57.52</td>
+      <td>56.57</td>
+      <td>54.29</td>
+      <td>30.67</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>2026-03</td>
+      <td>100.0</td>
+      <td>57.45</td>
+      <td>57.76</td>
+      <td>29.03</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>2026-04</td>
+      <td>100.0</td>
+      <td>56.93</td>
+      <td>28.80</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>2026-05</td>
+      <td>100.0</td>
+      <td>34.62</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>2026-06</td>
+      <td>100.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table></section>
+</main>
+<footer>
+  PesaPap Growth Analytics | Educational capstone | Synthetic data only
+</footer>
+</body>
+</html>
