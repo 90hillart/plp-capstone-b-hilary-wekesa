@@ -1,0 +1,5 @@
+acquisition_channel,transaction_count,total_value,average_value,unique_customers,value_share_percentage
+Search,2185,2943194.0,1346.999542334096,743,26.86
+Referral,2019,2705892.0,1340.2139673105498,655,24.7
+Agent,2000,2690421.0,1345.2105,655,24.55
+Social,2059,2617271.0,1271.1369596891695,663,23.89

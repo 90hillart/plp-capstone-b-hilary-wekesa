@@ -1,0 +1,4 @@
+dataset,records_before,records_after,records_removed,retention_percentage
+Users,3000,3000,0,100.0
+Transactions,12000,8263,3737,68.86
+Experiment,3000,3000,0,100.0

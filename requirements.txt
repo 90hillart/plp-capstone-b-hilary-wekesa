@@ -1,0 +1,12 @@
+
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+jupyter
+ipykernel
+openpyxl
+reportlab
+statsmodels
+python-pptx

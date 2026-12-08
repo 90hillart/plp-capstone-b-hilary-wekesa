@@ -1,0 +1,13 @@
+dataset,dimension,issue,affected_records,total_records,affected_percentage,observation
+users,Completeness,Missing values,0,3000,0.0,Records containing at least one missing field.
+users,Uniqueness,Duplicate user IDs,0,3000,0.0,User IDs should uniquely identify customers.
+users,Validity,Invalid signup dates,0,3000,0.0,Signup dates must be valid dates.
+transactions,Completeness,Missing values,0,12000,0.0,Transactions containing at least one missing field.
+transactions,Uniqueness,Duplicate transaction IDs,0,12000,0.0,Transaction IDs should uniquely identify transactions.
+transactions,Accuracy,Transactions before signup,3737,12000,31.14,Transactions dated before the associated customer's signup.
+transactions,Consistency,Unmatched user references,0,12000,0.0,Transactions whose user IDs do not exist in the users dataset.
+transactions,Validity,Invalid transaction amounts,0,12000,0.0,Amounts must be numeric and greater than zero.
+transactions,Timeliness,Outside analysis period,0,12000,0.0,Transactions outside the defined 2026 analysis period.
+experiment,Completeness,Missing values,0,3000,0.0,Experiment records containing missing fields.
+experiment,Uniqueness,Duplicate user assignments,0,3000,0.0,Each user should have one experiment assignment.
+experiment,Validity,Invalid experiment values,0,3000,0.0,Groups must be A or B; conversion values must be 0 or 1.

@@ -1,0 +1,19 @@
+table,quality_dimension,issues_detected,action_taken,rows_before,rows_after,records_removed
+users,Completeness,0,Removed records with missing required fields,3000,3000,0
+users,Validity,0,"Removed invalid identifiers, dates, counties and channels",3000,3000,0
+users,Uniqueness,0,Retained the first occurrence of each user_id,3000,3000,0
+users,Timeliness,0,Removed future-dated customer registrations,3000,3000,0
+users,Consistency,0,Standardized county and acquisition-channel labels; parsed signup dates,3000,3000,0
+users,Accuracy,0,Checked customer identifier and registration-date plausibility,3000,3000,0
+transactions,Completeness,0,Removed transactions with missing required fields,12000,12000,0
+transactions,Validity,0,"Removed invalid IDs, non-positive amounts and unsupported products",12000,12000,0
+transactions,Uniqueness,0,Retained the first occurrence of each txn_id,12000,12000,0
+transactions,Accuracy,3737,Removed pre-registration transactions and transactions linked to unknown customers,12000,8263,3737
+transactions,Timeliness,0,Removed future-dated transactions,12000,8263,3737
+transactions,Consistency,0,"Standardized product labels, numeric amounts and transaction dates",12000,8263,3737
+experiment,Completeness,0,Removed experiment records with missing required fields,3000,3000,0
+experiment,Validity,0,"Removed invalid customer IDs, experiment groups and conversion outcomes",3000,3000,0
+experiment,Uniqueness,0,Retained one experiment assignment per customer,3000,3000,0
+experiment,Accuracy,0,Removed experiment participants not present in the users table,3000,3000,0
+experiment,Timeliness,0,No event date is available in this table; temporal timeliness cannot be independently assessed,3000,3000,0
+experiment,Consistency,0,Standardized group labels and converted outcomes to numeric binary values,3000,3000,0

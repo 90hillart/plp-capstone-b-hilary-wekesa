@@ -1,0 +1,5 @@
+product,transaction_count,total_value,average_value,unique_customers,value_share_percentage
+Send Money,2864,3823065.0,1334.86906424581,1791,34.89
+Airtime,2503,3244566.0,1296.27087495006,1684,29.61
+Bill Pay,1673,2267472.0,1355.3329348475793,1250,20.69
+Merchant Pay,1223,1621675.0,1325.9811937857728,972,14.8
