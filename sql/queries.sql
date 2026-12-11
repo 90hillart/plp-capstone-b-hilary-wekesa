@@ -128,6 +128,41 @@ FROM customer_activity
 GROUP BY cohort_month, cohort_index
 ORDER BY cohort_month, cohort_index;
 
+-- QUERY 8: Month-over-month transaction growth using LAG()
+-- Purpose: Compare monthly transaction value with the previous month.
+
+WITH monthly_performance AS (
+    SELECT
+        strftime('%Y-%m', txn_date) AS transaction_month,
+        SUM(amount) AS monthly_value
+    FROM transactions
+    GROUP BY strftime('%Y-%m', txn_date)
+),
+monthly_comparison AS (
+    SELECT
+        transaction_month,
+        monthly_value,
+        LAG(monthly_value) OVER (
+            ORDER BY transaction_month
+        ) AS previous_month_value
+    FROM monthly_performance
+)
+SELECT
+    transaction_month,
+    ROUND(monthly_value, 2) AS monthly_value,
+    ROUND(previous_month_value, 2) AS previous_month_value,
+    ROUND(
+        monthly_value - previous_month_value, 2
+    ) AS value_change,
+    CASE
+        WHEN previous_month_value IS NULL THEN 'First Month'
+        WHEN monthly_value > previous_month_value THEN 'Growth'
+        WHEN monthly_value < previous_month_value THEN 'Decline'
+        ELSE 'No Change'
+    END AS growth_status
+FROM monthly_comparison
+ORDER BY transaction_month;
+
 
 -- ============================================================
 -- END OF SQL ANALYSIS QUERIES
