@@ -14,7 +14,7 @@ Returns:
     2. Detailed six-dimension cleaning log.
 """
 
-import pandas as pd
+import pandas as pd  # pyright: ignore[reportMissingModuleSource]
 
 # ============================================================
 # 1. CONFIGURATION
@@ -65,9 +65,8 @@ def create_log_entry(
         "action_taken": action,
         "rows_before": int(rows_before),
         "rows_after": int(rows_after),
-        "records_removed": int(rows_before - rows_after)
+        "records_removed": int(issue_count)
     }
-
 # ============================================================
 # 3. MAIN REUSABLE CLEANING FUNCTION
 # ============================================================
